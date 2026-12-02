@@ -13,17 +13,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Follow redirects and inspect TextView
+      - name: Extract raw XML button href and archive links
         run: |
-          echo "=== csv archive final URL ==="
-          curl -sSL -o /tmp/arch -w "final: %{url_effective} status: %{http_code} size: %{size_download}\n" "https://home.treasury.gov/interest-rates-data-csv-archive"
-          grep -oiE 'href="[^"]*"' /tmp/arch | grep -iE 'csv' | sort -u | head -12
-          echo "=== pages/xml with -L and browser UA ==="
-          curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -o /tmp/x -w "final: %{url_effective} status: %{http_code} size: %{size_download}\n" "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
-          head -c 300 /tmp/x | tr -d '\n'; echo
-          echo "=== TextView: api/json/download hints ==="
           curl -sSL -o /tmp/tv "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          grep -oiE '(href|src|data-[a-z-]+)="[^"]*"' /tmp/tv | grep -iE 'api|json|csv|xml|download' | sort -u | head -12
-          echo "=== TextView: does it hold rate data? ==="
-          grep -oE '>4\.[0-9]{2}<' /tmp/tv | head -5
-          grep -oE '12/01/26|12/01/2026|Dec.{0,10}2026' /tmp/tv | head -3
+          echo "=== anchor tags near Raw XML ==="
+          grep -oE '<a[^>]*(xml|XML)[^>]*>' /tmp/tv | head -6
+          echo "=== all distinct hrefs on TextView ==="
+          grep -oE 'href="[^"]*"' /tmp/tv | sort -u | grep -vE 'css|font|policy|about|news|cfius|#|mailto' | head -25
+          echo "=== archive page distinct hrefs ==="
+          curl -sSL -o /tmp/arch "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives"
+          grep -oE 'href="[^"]*"' /tmp/arch | sort -u | grep -viE 'css|font|policy|about|news|cfius|#|mailto|uswds' | head -25
