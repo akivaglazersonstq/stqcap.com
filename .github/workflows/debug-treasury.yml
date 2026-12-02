@@ -13,20 +13,20 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Read developer notice
+      - name: Read developer notice and download mechanics
         run: |
           curl -sSL -o /tmp/dev "https://home.treasury.gov/developer-notice-xml-changes"
           echo "=== developer notice text ==="
-          python3 -c "
-import re,html
-s=open('/tmp/dev').read()
-m=re.search(r'<main[\s\S]*?</main>', s) or re.search(r'<body[\s\S]*', s)
-t=re.sub(r'<script[\s\S]*?</script>','',m.group(0))
-t=re.sub(r'<[^>]+>',' ',t); t=html.unescape(t); t=re.sub(r'\s+',' ',t)
-print(t[:2200])
-"
-          echo "=== dfu script: how downloads are built ==="
-          grep -oE 'src=[^ >]*\.js[^ >]*' /tmp/dev /tmp/dev 2>/dev/null | head -5
+          sed -e 's/<script[^>]*>[^<]*<\/script>//g' -e 's/<[^>]*>/ /g' /tmp/dev | tr -s ' \n' ' ' | grep -oE 'Developer.{0,2400}' | head -c 2400
+          echo
+          echo "=== js bundles on TextView ==="
           curl -sSL -o /tmp/tv "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          grep -oE 'src=[^ >]*\.js[^ >"]*' /tmp/tv | head -8
+          grep -oE 'src=[^ >"]*\.js[^ >"]*' /tmp/tv | sort -u | head -8
+          echo "=== dfu attributes ==="
           grep -oE 'data-dfu[a-z-]*=[^ >]*' /tmp/tv | sort -u | head -8
+          echo "=== js bundles: urls they call ==="
+          for J in $(grep -oE 'src=[^ >"]*\.js[^ >"]*' /tmp/tv | sed 's/^src=//' | sort -u); do
+            case "$J" in /*) U="https://home.treasury.gov$J" ;; *) U="$J" ;; esac
+            C=$(curl -sSL "$U" | grep -oE '"[^"]*(csv|xml|download|_format)[^"]*"' | sort -u | head -8)
+            if [ -n "$C" ]; then echo "--- $U"; echo "$C"; fi
+          done
