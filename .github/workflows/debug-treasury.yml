@@ -13,13 +13,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe archive and feed pages
+      - name: Follow redirects and inspect TextView
         run: |
-          st() { curl -sS -o /tmp/out -w "%{http_code} %{size_download}B" "$1"; }
-          echo "=== csv archive page ==="; st "https://home.treasury.gov/interest-rates-data-csv-archive"; echo
-          grep -oiE 'href="[^"]*"' /tmp/out | grep -iE 'csv|yield' | sort -u | head -15
-          echo "=== xml feed page ==="; st "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed"; echo
-          grep -oiE '(href="[^"]*"|https://[^ "<]*)' /tmp/out | grep -iE 'xml|csv|interest|yield' | sort -u | head -15
-          echo "=== TextView year form status ==="; st "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"; echo
-          grep -oiE 'href="[^"]*"' /tmp/out | grep -iE 'csv|xml' | sort -u | head -10
-          grep -oE '12/0[12]/2026[^<]*' /tmp/out | head -3
+          echo "=== csv archive final URL ==="
+          curl -sSL -o /tmp/arch -w "final: %{url_effective} status: %{http_code} size: %{size_download}\n" "https://home.treasury.gov/interest-rates-data-csv-archive"
+          grep -oiE 'href="[^"]*"' /tmp/arch | grep -iE 'csv' | sort -u | head -12
+          echo "=== pages/xml with -L and browser UA ==="
+          curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -o /tmp/x -w "final: %{url_effective} status: %{http_code} size: %{size_download}\n" "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+          head -c 300 /tmp/x | tr -d '\n'; echo
+          echo "=== TextView: api/json/download hints ==="
+          curl -sSL -o /tmp/tv "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
+          grep -oiE '(href|src|data-[a-z-]+)="[^"]*"' /tmp/tv | grep -iE 'api|json|csv|xml|download' | sort -u | head -12
+          echo "=== TextView: does it hold rate data? ==="
+          grep -oE '>4\.[0-9]{2}<' /tmp/tv | head -5
+          grep -oE '12/01/26|12/01/2026|Dec.{0,10}2026' /tmp/tv | head -3
