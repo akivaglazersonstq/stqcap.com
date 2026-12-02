@@ -1,0 +1,28 @@
+name: Debug Treasury endpoints
+
+# Manual diagnostic only: prints what the Treasury rates page links to,
+# so the rate updater can be pointed at the right endpoint when Treasury
+# moves things around. Safe to run any time; changes nothing.
+
+on:
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe TextView page and candidate endpoints
+        run: |
+          echo "=== TextView page: csv/xml links ==="
+          curl -sSL "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612" \
+            | grep -oiE 'href="[^"]*(csv|xml)[^"]*"' | sort -u | head -20
+          echo "=== candidate: yearly csv ==="
+          curl -sS -o /tmp/y.csv -w "HTTP %{http_code}, %{size_download} bytes\n" \
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv" || true
+          head -2 /tmp/y.csv 2>/dev/null || true
+          echo "=== candidate: monthly csv ==="
+          curl -sS -o /tmp/m.csv -w "HTTP %{http_code}, %{size_download} bytes\n" \
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/202612?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv" || true
+          head -2 /tmp/m.csv 2>/dev/null || true
