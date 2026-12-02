@@ -24,8 +24,10 @@ async function fetchText(url) {
   return res.text();
 }
 
+// Namespace-agnostic: Treasury has shipped these fields as <d:BC_1YEAR>,
+// <m:BC_1YEAR> and bare <BC_1YEAR> at various times.
 function field(entry, name) {
-  const m = entry.match(new RegExp(`<d:${name}[^>]*>([^<]*)</d:${name}>`));
+  const m = entry.match(new RegExp(`<(?:\\w+:)?${name}[^>]*>([^<]*)</`));
   if (!m || m[1].trim() === '') return null;
   const v = parseFloat(m[1]);
   return Number.isFinite(v) ? v : null;
@@ -33,10 +35,10 @@ function field(entry, name) {
 
 // Returns the most recent entry (with a usable 1Y yield) from a month's feed.
 function latestEntry(xml) {
-  const entries = xml.split('<entry>').slice(1);
+  const entries = xml.split(/<entry[\s>]/).slice(1);
   let best = null;
   for (const e of entries) {
-    const dm = e.match(/<d:NEW_DATE[^>]*>([^<]+)</);
+    const dm = e.match(/<(?:\w+:)?NEW_DATE[^>]*>([^<]+)</);
     if (!dm) continue;
     const date = new Date(dm[1]);
     if (field(e, 'BC_1YEAR') == null) continue;
@@ -56,6 +58,10 @@ async function getCurve() {
     try {
       const xml = await fetchText(feedUrl(mth));
       const e = latestEntry(xml);
+      if (!e) {
+        console.error(`warn: feed for ${mth} parsed to no usable entries (${xml.length} bytes). First 400 chars:`);
+        console.error(xml.slice(0, 400).replace(/\s+/g, ' '));
+      }
       if (e && (!entry || e.date > entry.date)) entry = e;
       if (entry) break; // current month had data; good enough
     } catch (err) {
