@@ -14,6 +14,39 @@ function feedUrl(yyyymm) {
   return `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=${yyyymm}`;
 }
 
+function csvUrl(yyyymm) {
+  return `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${yyyymm}?type=daily_treasury_yield_curve&field_tdr_date_value_month=${yyyymm}&page&_format=csv`;
+}
+
+// Parses the Treasury daily-rates CSV into the same {date, raw} shape the XML
+// path produces, with raw as a field-name -> value map.
+const CSV_COLS = { '1 Yr': 'BC_1YEAR', '2 Yr': 'BC_2YEAR', '3 Yr': 'BC_3YEAR', '5 Yr': 'BC_5YEAR', '7 Yr': 'BC_7YEAR', '10 Yr': 'BC_10YEAR', '20 Yr': 'BC_20YEAR', '30 Yr': 'BC_30YEAR' };
+function latestCsvEntry(csv) {
+  const lines = csv.trim().split(/\r?\n/);
+  if (lines.length < 2) return null;
+  const header = lines[0].split(',').map(h => h.replace(/"/g, '').trim());
+  const idx = {};
+  for (const [col, name] of Object.entries(CSV_COLS)) {
+    const i = header.indexOf(col);
+    if (i >= 0) idx[name] = i;
+  }
+  if (idx.BC_1YEAR == null) return null;
+  let best = null;
+  for (const line of lines.slice(1)) {
+    const cells = line.split(',').map(c => c.replace(/"/g, '').trim());
+    const date = new Date(cells[0]);
+    if (isNaN(date)) continue;
+    const vals = {};
+    for (const [name, i] of Object.entries(idx)) {
+      const v = parseFloat(cells[i]);
+      if (Number.isFinite(v)) vals[name] = v;
+    }
+    if (vals.BC_1YEAR == null) continue;
+    if (!best || date > best.date) best = { date, raw: vals };
+  }
+  return best;
+}
+
 function ym(d) {
   return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 }
@@ -27,6 +60,7 @@ async function fetchText(url) {
 // Namespace-agnostic: Treasury has shipped these fields as <d:BC_1YEAR>,
 // <m:BC_1YEAR> and bare <BC_1YEAR> at various times.
 function field(entry, name) {
+  if (typeof entry === 'object') return entry[name] ?? null;  // CSV path
   const m = entry.match(new RegExp(`<(?:\\w+:)?${name}[^>]*>([^<]*)</`));
   if (!m || m[1].trim() === '') return null;
   const v = parseFloat(m[1]);
@@ -55,18 +89,23 @@ async function getCurve() {
 
   let entry = null;
   for (const mth of months) {
-    try {
-      const xml = await fetchText(feedUrl(mth));
-      const e = latestEntry(xml);
-      if (!e) {
-        console.error(`warn: feed for ${mth} parsed to no usable entries (${xml.length} bytes). First 400 chars:`);
-        console.error(xml.slice(0, 400).replace(/\s+/g, ' '));
+    // CSV endpoint first (the XML endpoint was retired December 2026), XML as fallback.
+    for (const [kind, url, parse] of [['csv', csvUrl(mth), latestCsvEntry], ['xml', feedUrl(mth), latestEntry]]) {
+      try {
+        const body = await fetchText(url);
+        const e = parse(body);
+        if (!e) {
+          console.error(`warn: ${kind} feed for ${mth} parsed to no usable entries (${body.length} bytes). First 300 chars:`);
+          console.error(body.slice(0, 300).replace(/\s+/g, ' '));
+          continue;
+        }
+        if (!entry || e.date > entry.date) entry = e;
+        break;
+      } catch (err) {
+        console.error(`warn: ${kind} ${mth}: ${err.message}`);
       }
-      if (e && (!entry || e.date > entry.date)) entry = e;
-      if (entry) break; // current month had data; good enough
-    } catch (err) {
-      console.error(`warn: ${err.message}`);
     }
+    if (entry) break; // this month had data; good enough
   }
   if (!entry) throw new Error('No Treasury data found in current or previous month.');
 
