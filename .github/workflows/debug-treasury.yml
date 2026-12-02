@@ -13,17 +13,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe TextView page and candidate endpoints
+      - name: Probe new site structure
         run: |
-          probe() {
-            echo "=== $1 ==="
-            curl -sS -o /tmp/out -w "HTTP %{http_code}, %{size_download} bytes\n" "$2" || true
-            head -c 300 /tmp/out | tr -d '\n' ; echo
-          }
-          probe "xml year form" "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          probe "xmlview year form" "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xmlview?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          probe "csv year form" "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv"
-          echo "=== feed docs page links ==="
-          curl -sSL "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" | grep -oiE '(href|src)="[^"]*(xml|csv)[^"]*"' | sort -u | head -15
-          echo "=== TextView year form: csv links ==="
-          curl -sSL "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026" | grep -oiE 'href="[^"]*csv[^"]*"' | sort -u | head -10
+          echo "=== sitemap: interest/yield URLs ==="
+          curl -sSL "https://home.treasury.gov/sitemap.xml" | grep -oiE '<loc>[^<]*</loc>' | grep -iE 'interest|yield|rate' | head -20
+          echo "=== sitemap index? ==="
+          curl -sSL "https://home.treasury.gov/sitemap.xml" | head -c 500; echo
+          echo "=== data center page links ==="
+          curl -sSL "https://home.treasury.gov/data" | grep -oiE 'href="[^"]*"' | grep -iE 'interest|yield|rate' | sort -u | head -20
+          echo "=== homepage interest links ==="
+          curl -sSL "https://home.treasury.gov/" | grep -oiE 'href="[^"]*"' | grep -iE 'interest|yield' | sort -u | head -15
