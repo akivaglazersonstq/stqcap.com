@@ -14,8 +14,14 @@ function feedUrl(yyyymm) {
   return `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=${yyyymm}`;
 }
 
-function csvUrl(yyyymm) {
-  return `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${yyyymm}?type=daily_treasury_yield_curve&field_tdr_date_value_month=${yyyymm}&page&_format=csv`;
+// Treasury's December 2026 site migration moved the par yield curve here
+// (slug "par-yield-curve"; discovered via the TextView page's dfu bundle).
+const BASE = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates';
+function currentMonthCsvUrl() {
+  return `${BASE}/current-month/par-yield-curve/csv/current-month.csv`;
+}
+function archiveCsvUrl(year) {
+  return `${BASE}/daily-treasury-rate-archives/par-yield-curve-rates-${year}.csv`;
 }
 
 // Parses the Treasury daily-rates CSV into the same {date, raw} shape the XML
@@ -83,29 +89,29 @@ function latestEntry(xml) {
 
 async function getCurve() {
   const now = new Date();
-  const months = [ym(now)];
-  const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
-  months.push(ym(prev));
-
   let entry = null;
-  for (const mth of months) {
-    // CSV endpoint first (the XML endpoint was retired December 2026), XML as fallback.
-    for (const [kind, url, parse] of [['csv', csvUrl(mth), latestCsvEntry], ['xml', feedUrl(mth), latestEntry]]) {
-      try {
-        const body = await fetchText(url);
-        const e = parse(body);
-        if (!e) {
-          console.error(`warn: ${kind} feed for ${mth} parsed to no usable entries (${body.length} bytes). First 300 chars:`);
-          console.error(body.slice(0, 300).replace(/\s+/g, ' '));
-          continue;
-        }
-        if (!entry || e.date > entry.date) entry = e;
-        break;
-      } catch (err) {
-        console.error(`warn: ${kind} ${mth}: ${err.message}`);
+  const year = now.getUTCFullYear();
+  const candidates = [
+    ['current-month csv', currentMonthCsvUrl(), latestCsvEntry],
+    ['archive csv ' + year, archiveCsvUrl(year), latestCsvEntry],
+    ['archive csv ' + (year - 1), archiveCsvUrl(year - 1), latestCsvEntry],
+    ['legacy xml', feedUrl(ym(now)), latestEntry],
+  ];
+  for (const [kind, url, parse] of candidates) {
+    try {
+      const body = await fetchText(url);
+      const e = parse(body);
+      if (!e) {
+        console.error(`warn: ${kind} parsed to no usable entries (${body.length} bytes). First 300 chars:`);
+        console.error(body.slice(0, 300).replace(/\s+/g, ' '));
+        continue;
       }
+      entry = e;
+      console.log(`Using ${kind}: latest entry ${e.date.toISOString().slice(0, 10)}`);
+      break;
+    } catch (err) {
+      console.error(`warn: ${kind}: ${err.message}`);
     }
-    if (entry) break; // this month had data; good enough
   }
   if (!entry) throw new Error('No Treasury data found in current or previous month.');
 
