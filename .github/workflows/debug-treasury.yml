@@ -13,20 +13,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Read developer notice and download mechanics
+      - name: Extract slug config and test candidate URLs
         run: |
-          curl -sSL -o /tmp/dev "https://home.treasury.gov/developer-notice-xml-changes"
-          echo "=== developer notice text ==="
-          sed -e 's/<script[^>]*>[^<]*<\/script>//g' -e 's/<[^>]*>/ /g' /tmp/dev | tr -s ' \n' ' ' | grep -oE 'Developer.{0,2400}' | head -c 2400
-          echo
-          echo "=== js bundles on TextView ==="
-          curl -sSL -o /tmp/tv "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          grep -oE 'src=[^ >"]*\.js[^ >"]*' /tmp/tv | sort -u | head -8
-          echo "=== dfu attributes ==="
-          grep -oE 'data-dfu[a-z-]*=[^ >]*' /tmp/tv | sort -u | head -8
-          echo "=== js bundles: urls they call ==="
-          for J in $(grep -oE 'src=[^ >"]*\.js[^ >"]*' /tmp/tv | sed 's/^src=//' | sort -u); do
-            case "$J" in /*) U="https://home.treasury.gov$J" ;; *) U="$J" ;; esac
-            C=$(curl -sSL "$U" | grep -oE '"[^"]*(csv|xml|download|_format)[^"]*"' | sort -u | head -8)
-            if [ -n "$C" ]; then echo "--- $U"; echo "$C"; fi
+          JS="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview.min.b97907ad3fc13472517db7177ccfa48742220bfb1503a27eec452ed868a191a7.js"
+          curl -sSL -o /tmp/dfu.js "$JS"
+          echo "=== slug/archiveBase config ==="
+          grep -oE '\{[^{}]*slug:[^{}]*\}' /tmp/dfu.js | head -8
+          echo "=== test current-month csv ==="
+          for SLUG in daily-treasury-yield-curve par-yield-curve daily-par-yield-curve; do
+            U="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/current-month/$SLUG/csv/current-month.csv"
+            printf "%s -> " "$SLUG"; curl -sS -o /tmp/c.csv -w "%{http_code} %{size_download}B\n" "$U"
+            head -2 /tmp/c.csv 2>/dev/null | cut -c1-160
           done
