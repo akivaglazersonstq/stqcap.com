@@ -1,5 +1,16 @@
 [
  {
+  "at": "2026-12-12T06:48:01.776Z",
+  "result": "pass",
+  "source": "schedule",
+  "pages": 94,
+  "insights": 71,
+  "sitemapUrls": 91,
+  "llmsFull": 85963,
+  "ratesAsOf": "December 10, 2026",
+  "summary": "Audit clean: 94 pages, 71 insights, 91 sitemap URLs."
+ },
+ {
   "at": "2026-12-11T06:50:07.095Z",
   "result": "pass",
   "source": "schedule",
