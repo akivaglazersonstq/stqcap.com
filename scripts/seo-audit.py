@@ -54,7 +54,7 @@ for p in sorted(pages):
     for k in ['og:title','og:description','og:image','twitter:card']:
         if k not in x.meta: issues[p].append(f'no {k}')
     if 'og:image' in x.meta:
-        img=x.meta['og:image'].replace('https://stqcap.com/','')
+        img=x.meta['og:image'].replace('https://stqcap.com/','').split('?')[0]
         if not img.startswith('http') and not os.path.exists(os.path.join(root,img)): issues[p].append(f'og:image missing {img}')
     if not x.ld: issues[p].append('no JSON-LD')
     for b in x.ld:
