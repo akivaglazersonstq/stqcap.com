@@ -42,11 +42,13 @@ jobs:
               echo "::warning::'before' commit $BEFORE unavailable; falling back to full sitemap"
               mapfile -t urls < <(grep -oE 'https://stqcap\.com/[^<[:space:]]+' sitemap.xml | sort -u)
             else
-              # changed, public .html files (skip _-prefixed templates)
+              # changed, public .html files (skip _-prefixed templates and noindex pages)
               mapfile -t files < <(git diff --name-only --diff-filter=ACM "$BEFORE" "${{ github.sha }}" -- '*.html' \
                 | grep -vE '(^|/)_' || true)
               for f in "${files[@]}"; do
-                [[ -n "$f" ]] && urls+=("https://stqcap.com/$f")
+                [[ -z "$f" ]] && continue
+                grep -q 'name="robots" content="noindex' "$f" && continue
+                urls+=("https://stqcap.com/$f")
               done
             fi
           fi

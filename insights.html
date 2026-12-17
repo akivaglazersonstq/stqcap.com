@@ -448,7 +448,8 @@ function renderIssues(filter) {
  const grid = document.getElementById('issuesGrid');
  const filtered = filter === 'all' ? issues : issues.filter(i => i.tag === filter);
  if (filtered.length === 0) { grid.innerHTML = '<div class="empty-state"><p>No issues in this category yet. Check back soon.</p></div>'; return; }
- grid.innerHTML = filtered.map(issue => `<a class="issue-card" href="${issue.url}"><div class="issue-card-meta"><span class="issue-card-tag">${issue.tag}</span></div><div class="issue-card-title">${issue.title}</div><div class="issue-card-preview">${issue.preview}</div><div class="issue-card-footer"><div class="issue-card-read">${issue.readTime} read</div></div></a>`).join('');
+ grid.innerHTML = filtered.map(issue => `<a class="issue-card" data-url="${issue.url}"><div class="issue-card-meta"><span class="issue-card-tag">${issue.tag}</span></div><div class="issue-card-title">${issue.title}</div><div class="issue-card-preview">${issue.preview}</div><div class="issue-card-footer"><div class="issue-card-read">${issue.readTime} read</div></div></a>`).join('');
+ grid.querySelectorAll('a[data-url]').forEach(a => { a.href = a.dataset.url; });
 }
 function filterIssues(tag, btn) {
  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));

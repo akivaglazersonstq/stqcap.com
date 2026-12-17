@@ -866,8 +866,9 @@ document.querySelectorAll('.sol-panel').forEach(function(panel){
  var hh='';
  if(title) hh+='<div class="sol-inline-title">'+title.innerHTML+'</div>';
  if(mobileDesc) hh+='<div class="sol-inline-text">'+mobileDesc.textContent+'</div>';
- if(tag) hh+='<div style="display:flex;align-items:center;gap:12px;margin-top:10px;"><div class="sol-inline-tag" style="margin-top:0;">'+tag.innerHTML+'</div>'+(link ? '<a href="'+link.getAttribute('href')+'" style="font-family:var(--font-heading);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:1px;">'+link.textContent+'</a>' : '')+'</div>';
+ if(tag) hh+='<div style="display:flex;align-items:center;gap:12px;margin-top:10px;"><div class="sol-inline-tag" style="margin-top:0;">'+tag.innerHTML+'</div>'+(link ? '<a data-url="'+link.getAttribute('href')+'" style="font-family:var(--font-heading);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:1px;">'+link.textContent+'</a>' : '')+'</div>';
  dest.innerHTML=hh;
+ dest.querySelectorAll('a[data-url]').forEach(function(a){a.href=a.dataset.url;});
 });
 document.querySelectorAll('.sol-item').forEach(function(item) {
  item.addEventListener('mouseenter', function() {
@@ -920,12 +921,13 @@ document.querySelectorAll('.stepper-step').forEach(function(s){s.addEventListene
  var grid=document.getElementById('homepage-issues');
  if(!grid) return;
  grid.innerHTML=issues.map(function(issue){
- return '<a href="'+issue.url+'" style="background:var(--white);border:1px solid rgba(27,46,75,0.08);border-radius:6px;padding:28px 24px;text-decoration:none;display:block;transition:all 0.3s ease;" onmouseover="this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 20px 60px rgba(27,46,75,0.08)\'" onmouseout="this.style.transform=\'\';this.style.boxShadow=\'\'">'
+ return '<a data-url="'+issue.url+'" style="background:var(--white);border:1px solid rgba(27,46,75,0.08);border-radius:6px;padding:28px 24px;text-decoration:none;display:block;transition:all 0.3s ease;" onmouseover="this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 20px 60px rgba(27,46,75,0.08)\'" onmouseout="this.style.transform=\'\';this.style.boxShadow=\'\'">'
  +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><span style="font-family:var(--font-heading);font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);background:var(--cream-dark);padding:3px 8px;border-radius:3px;">'+issue.tag+'</span></div>'
  +'<div style="font-family:var(--font-heading);font-size:1rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:10px;">'+issue.title+'</div>'
  +'<div style="font-size:0.875rem;line-height:1.65;color:var(--text-secondary);margin-bottom:20px;">'+issue.preview+'</div>'
  +'<div style="font-family:var(--font-heading);font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);">Read →</div></a>';
  }).join('');
+ grid.querySelectorAll('a[data-url]').forEach(function(a){a.href=a.dataset.url;});
 })();
 function handleInsightsStripSubscribe(e){
  e.preventDefault();
