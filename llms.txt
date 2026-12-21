@@ -9,6 +9,7 @@
 - [Long/Short Tax-Loss Harvesting](https://stqcap.com/long-short-tax-loss-harvesting.html): Long-only harvesting stalls once a portfolio sits on gains. A long/short extension keeps generating losses in any market.
 - [Box Spread Borrowing: The Complete Guide](https://stqcap.com/box-spread-borrowing-guide.html): Borrow against a portfolio at near-Treasury rates through the options market. No bank, no credit check, potentially tax-deductible interest.
 - [Box Spread Financing](https://stqcap.com/box-spreads.html): Live benchmark rates and how STQ implements box spread borrowing.
+- [Direct Indexing With an Advisor](https://stqcap.com/direct-indexing.html): Who it fits, why loss harvesting slows over time, exiting in kind, and how STQ builds each index.
 - [How Direct Indexing Works](https://stqcap.com/how-direct-indexing-works.html): Own the individual stocks inside an index, harvest losses at the security level, customize everything.
 - [What to Do With a Concentrated Stock Position](https://stqcap.com/concentrated-stock-positions.html): Six tools to diversify, hedge, monetize, and give, almost none requiring a taxable sale.
 - [Asset Location](https://stqcap.com/asset-location.html): The same investments in different account types can produce dramatically different after-tax outcomes.
