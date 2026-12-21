@@ -16,6 +16,7 @@ PAGES = [
     ('box-spread-rates.html', 'Box Spread Rates Today'),
     ('insights/insight-box-spread-vs-sbloc.html', 'Box Spread vs SBLOC'),
     ('insights/insight-box-spread-overlooked-features.html', 'The Two Box Spread Features Almost Everyone Overlooks'),
+    ('direct-indexing.html', 'Direct Indexing With an Advisor'),
     ('how-direct-indexing-works.html', 'How Direct Indexing Works'),
     ('concentrated-stock-positions.html', 'What to Do With a Concentrated Stock Position'),
     ('asset-location.html', 'Asset Location'),
