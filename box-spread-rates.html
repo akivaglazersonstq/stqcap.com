@@ -130,7 +130,7 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
     "@id": "https://stqcap.com/#website"
   },
   "publisher": {
-    "@type": "FinancialService",
+    "@type": ["Organization", "FinancialService"],
     "name": "STQ Capital",
     "url": "https://stqcap.com",
     "@id": "https://stqcap.com/#organization"
@@ -209,12 +209,15 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
   ],
   "creator": {
     "@id": "https://stqcap.com/#organization",
-    "@type": "FinancialService",
+    "@type": ["Organization", "FinancialService"],
     "name": "STQ Capital",
     "url": "https://stqcap.com"
   },
   "publisher": {
-    "@id": "https://stqcap.com/#organization"
+    "@id": "https://stqcap.com/#organization",
+    "@type": ["Organization", "FinancialService"],
+    "name": "STQ Capital",
+    "url": "https://stqcap.com"
   },
   "isBasedOn": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_par_yield_curve",
   "license": "https://creativecommons.org/licenses/by/4.0/",

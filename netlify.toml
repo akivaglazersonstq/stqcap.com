@@ -9,3 +9,14 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Old article addresses, moved into /insights/
+[[redirects]]
+  from = "/insight-bjj-investing.html"
+  to = "/insights/insight-bjj-investing.html"
+  status = 301
+
+[[redirects]]
+  from = "/insight-401k-blind-spot.html"
+  to = "/insights/insight-401k-blind-spot.html"
+  status = 301
