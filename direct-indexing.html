@@ -37,11 +37,12 @@
 }
 
 html { scroll-behavior: smooth; font-size: 16px; color-scheme: light only; }
-body { font-family: var(--font-body); color: var(--text-primary); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); color: var(--text-primary); background: var(--cream); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(27,46,75,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(27,46,75,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; z-index: 0; }
 
 /* NAV */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(240,239,235,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(27,46,75,0.08); }
-.nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-inner { max-width: 100%; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .nav-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--navy); text-decoration: none; }
 .nav-logo span { font-weight: 400; color: var(--text-secondary); }
 .nav-back { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
@@ -51,17 +52,18 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .nav-cta:hover { background: var(--navy-light); }
 
 /* HERO */
-.pub-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
-.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.pub-hero { background: var(--navy); padding: 140px 0 72px; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 60px 60px; pointer-events: none; }
 .hero-watermark { position: absolute; right: 20px; bottom: 56px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(5rem,10vw,10rem); color: rgba(240,239,235,0.03); line-height: 1; pointer-events: none; user-select: none; }
-.pub-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
-.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-.pub-series::before { content: ''; width: 24px; height: 1px; background: rgba(240,239,235,0.3); }
-.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--cream); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
-.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 640px; }
+.pub-hero-inner { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.pub-series::before { content: ''; width: 10px; height: 1px; background: rgba(240,239,235,0.3); }
+.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--cream); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 960px; }
+.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 560px; }
 
 /* CONTENT */
-.pub-content { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; background: var(--white); }
+.pub-content { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-section p, .di-steps, .di-q, .pub-disclaimer { max-width: 760px; }
 
 /* ANIMATION */
 .di-stage { margin: -44px auto 0; max-width: 1120px; padding: 0 clamp(20px,4vw,40px); position: relative; z-index: 2; }
@@ -70,10 +72,10 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .di-caption { text-align: center; font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); margin-top: 16px; }
 
 /* BODY */
-.pub-section { padding: 56px 0 0; }
-.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
-.pub-section-num::before { content: ''; width: 24px; height: 1px; background: var(--navy); opacity: 0.3; }
-.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
+.pub-section { padding: 64px 0 0; }
+.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.pub-section-num::before { content: ''; width: 10px; height: 1px; background: var(--navy); }
+.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.75rem,3vw,2.25rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
 .pub-section p { font-size: 1.0625rem; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
 .pub-section p:last-child { margin-bottom: 0; }
 .pub-section strong { color: var(--navy); }
@@ -96,9 +98,10 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .pub-disclaimer { margin: 56px 0 0; padding: 28px 0; border-top: 1px solid var(--cream-dark); font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); }
 
 /* CTA */
-.pub-cta { background: var(--cream); padding: 64px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; }
-.pub-cta h2 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.01em; }
-.pub-cta p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+.pub-cta { background: var(--navy); padding: 80px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; position: relative; overflow: hidden; z-index: 1; }
+.pub-cta::before { content: 'STQ'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: var(--font-heading); font-weight: 700; font-size: 20rem; color: rgba(240,239,235,0.02); pointer-events: none; }
+.pub-cta h2 { font-family: var(--font-heading); font-size: clamp(1.75rem,3vw,2.5rem); font-weight: 700; color: var(--cream); margin-bottom: 16px; letter-spacing: -0.02em; }
+.pub-cta p { font-size: 1rem; color: var(--text-light); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
 .pub-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .btn { font-family: var(--font-heading); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 14px 32px; border-radius: 4px; text-decoration: none; transition: all 0.3s var(--ease); cursor: pointer; border: none; display: inline-flex; align-items: center; }
 .btn-primary { background: var(--navy); color: var(--cream); }
@@ -107,7 +110,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .btn-secondary:hover { border-color: var(--navy); }
 
 /* MORE PUBS */
-.more-pubs { background: var(--navy-dark); padding: 64px clamp(24px,5vw,64px); }
+.more-pubs { position: relative; z-index: 1; background: var(--navy-dark); padding: 64px clamp(24px,5vw,64px); }
+.more-pubs-inner { max-width: 1152px; margin: 0 auto; }
 .more-pubs h3 { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,239,235,0.4); margin-bottom: 32px; }
 .more-pubs-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 640px; }
 .more-pub-card { background: rgba(240,239,235,0.04); border: 1px solid rgba(240,239,235,0.08); border-radius: 6px; padding: 24px 20px; text-decoration: none; transition: background 0.2s ease; display: block; }
@@ -116,14 +120,19 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .more-pub-title { font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 600; color: var(--cream); line-height: 1.4; }
 
 /* FOOTER */
-footer { background: var(--navy-dark); padding: 32px 0 24px; border-top: 1px solid rgba(240,239,235,0.06); }
-.footer-main { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.footer-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--cream); }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+footer { background: var(--navy-dark); padding: 40px 0 28px; position: relative; z-index: 1; }
+.footer-main { display: flex; align-items: center; justify-content: space-between; padding-bottom: 28px; border-bottom: 1px solid rgba(240,239,235,0.08); flex-wrap: wrap; gap: 20px; }
+.footer-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--cream); }
 .footer-logo span { font-weight: 400; color: rgba(240,239,235,0.5); }
-.footer-copy { font-size: 0.8125rem; color: rgba(240,239,235,0.3); }
-.footer-disclaimer { max-width: 1280px; margin: 16px auto 0; padding: 0 clamp(24px,5vw,64px); font-size: 0.6875rem; line-height: 1.7; color: rgba(240,239,235,0.2); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.8125rem; color: rgba(240,239,235,0.5); text-decoration: none; transition: color 0.2s ease; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 0.8125rem; color: rgba(240,239,235,0.35); }
+.footer-disclaimer { margin-top: 20px; font-size: 0.6875rem; line-height: 1.7; color: rgba(240,239,235,0.2); max-width: 900px; }
 
 @media (max-width: 768px) {
+  .pub-hero { padding: 120px 0 60px; }
   .more-pubs-grid { grid-template-columns: 1fr; }
   .pub-callout { padding: 28px 24px; }
   .di-step { grid-template-columns: 40px 1fr; gap: 14px; padding: 20px; }
@@ -168,7 +177,7 @@ footer { background: var(--navy-dark); padding: 32px 0 24px; border-top: 1px sol
 /* DIRECT INDEXING PAGE */
 .pub-section p a, .di-step-body a { color: var(--navy); font-weight: 600; }
 .di-q { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; color: var(--navy); margin: 28px 0 8px; line-height: 1.35; }
-.di-table-wrap { overflow-x: auto; border: 1px solid rgba(27,46,75,0.1); border-radius: 8px; }
+.di-table-wrap { overflow-x: auto; background: var(--white); border: 1px solid rgba(27,46,75,0.1); border-radius: 8px; }
 .di-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; color: #2a3a4a; }
 .di-table th, .di-table td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid rgba(27,46,75,0.1); }
 .di-table thead th { background: var(--cream); font-family: var(--font-heading); font-weight: 700; color: var(--navy); }
@@ -447,13 +456,13 @@ footer { background: var(--navy-dark); padding: 32px 0 24px; border-top: 1px sol
   <h2>See Direct Indexing Built Around Your Portfolio.</h2>
   <p>Send us what you own and the gains you expect. We will show you what a custom index could look like, and whether it is worth doing.</p>
   <div class="pub-cta-buttons">
-    <a href="#" onclick="window.location.href='mailto:info@stqcap.com?subject=Direct%20Indexing%20Inquiry';return false;" class="btn btn-primary">Talk to STQ</a>
-    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-secondary">Schedule a Call</a>
+    <a href="#" onclick="window.location.href='mailto:info@stqcap.com?subject=Direct%20Indexing%20Inquiry';return false;" class="btn btn-white">Talk to STQ</a>
+    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-outline-white">Schedule a Call</a>
   </div>
 </section>
 
 <section class="more-pubs">
-  <div style="max-width:800px;margin:0 auto;">
+  <div class="more-pubs-inner">
     <h3>Go Deeper</h3>
     <div class="more-pubs-grid">
       <a href="/insights/insight-direct-indexing.html" class="more-pub-card">
@@ -475,11 +484,21 @@ footer { background: var(--navy-dark); padding: 32px 0 24px; border-top: 1px sol
 <!-- STQ_RELATED_END -->
 
 <footer>
-  <div class="footer-main">
-    <div class="footer-logo"><img src="/logo-stq-cream.png" alt="STQ Capital" style="height:20px;display:block;width:auto;"></div>
-    <div class="footer-copy">© 2026 STQ Capital</div>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-logo"><img src="/logo-stq-cream.png" alt="STQ Capital" style="height:20px;display:block;width:auto;"></div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/akiva-g-5ba463a3" target="_blank">LinkedIn</a>
+        <a href="/insights.html">Insights</a>
+        <a href="/research.html">Research</a>
+        <a href="/contact.html">Contact</a>
+      
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="https://adviserinfo.sec.gov/firm/summary/340239" target="_blank">Form ADV</a></div>
+      <div class="footer-copy">© 2026 STQ Capital</div>
+    </div>
+    <div class="footer-disclaimer">Advisory services are offered through STQ Capital ("STQ"), an investment adviser registered with the states of California and New York. Advisory services are only offered to clients or prospective clients where STQ and its representatives are properly registered or exempt from registration. The information on this site is not intended as tax, accounting or legal advice, nor is it an offer or solicitation to buy or sell, or as an endorsement of any company, security, fund, or other offering. Information provided should not be solely relied upon for decision making. Please consult your legal, tax, or accounting professional regarding your specific situation. Investments involve risk and have the potential for complete loss. It should not be assumed that any recommendations made will necessarily be profitable.</div>
   </div>
-  <div class="footer-disclaimer">Advisory services are offered through STQ Capital ("STQ"), an investment adviser registered with the states of California and New York. Advisory services are only offered to clients or prospective clients where STQ and its representatives are properly registered or exempt from registration. The information on this site is not intended as tax, accounting or legal advice, nor is it an offer or solicitation to buy or sell, or as an endorsement of any company, security, fund, or other offering. Information provided should not be solely relied upon for decision making. Please consult your legal, tax, or accounting professional regarding your specific situation. Investments involve risk and have the potential for complete loss. It should not be assumed that any recommendations made will necessarily be profitable.</div>
 </footer>
 
 </body>
