@@ -114,6 +114,68 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
   .nav-links, .nav-client-login, .nav-cta-desktop, .nav-login-dropdown { display: none !important; }
   .nav-toggle { display: flex !important; }
 }
+
+/* research layout (shared with the pillar guides) */
+body { background: var(--white); }
+body::before { display: none; }
+.pub-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.pub-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.pub-series::before { content: ''; width: 24px; height: 1px; background: rgba(240,239,235,0.3); }
+.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--cream); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
+.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 640px; margin-bottom: 40px; }
+.pub-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pub-meta-item { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,239,235,0.4); }
+.pub-meta-item span { color: rgba(240,239,235,0.7); margin-left: 6px; }
+.pub-content { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; background: var(--white); }
+.pub-toc { background: var(--cream); border-left: 3px solid var(--navy); padding: 32px 36px; margin: 56px 0; border-radius: 0 4px 4px 0; position: relative; z-index: 1; }
+.pub-toc-title { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px; }
+.pub-toc ol { list-style: none; counter-reset: toc; }
+.pub-toc li { counter-increment: toc; padding: 6px 0; border-bottom: 1px solid rgba(27,46,75,0.06); }
+.pub-toc li:last-child { border-bottom: none; }
+.pub-toc a { font-size: 0.9375rem; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 12px; transition: color 0.2s ease; }
+.pub-toc a:hover { color: var(--navy-light); }
+.pub-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 700; color: rgba(27,46,75,0.25); min-width: 24px; }
+.pub-section { padding: 64px 0 0; }
+.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.pub-section-num::before { content: ''; width: 24px; height: 1px; background: var(--navy); opacity: 0.3; }
+.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
+.pub-section h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 700; color: var(--navy); margin-top: 32px; margin-bottom: 16px; }
+.pub-section p { font-size: 1.0625rem; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
+.pub-section p:last-child { margin-bottom: 0; }
+.pub-section strong { color: var(--navy); }
+.pub-section a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+.pub-section a:hover { color: var(--navy-light); }
+.pub-callout { background: var(--navy); color: var(--cream); padding: 40px 44px; margin: 40px 0; border-radius: 6px; position: relative; overflow: hidden; }
+.pub-callout::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 60px 60px; }
+.pub-callout-inner { position: relative; z-index: 1; }
+.pub-callout-number { font-family: var(--font-heading); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--cream); letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+.pub-callout-label { font-size: 1rem; color: var(--text-light); line-height: 1.6; max-width: 480px; }
+.pub-callout-footnote { font-size: 0.75rem; color: rgba(240,239,235,0.3); margin-top: 16px; font-style: italic; }
+.pub-framework { border: 1px solid rgba(27,46,75,0.12); border-radius: 6px; overflow: hidden; margin: 32px 0; }
+.pub-framework-header { background: var(--cream-dark); padding: 16px 24px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.pub-framework-row { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; border-bottom: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-row:last-child { border-bottom: none; }
+.pub-framework-cell { padding: 20px 24px; border-right: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-cell:last-child { border-right: none; }
+.pub-framework-cell-label { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+.pub-framework-cell-content { font-size: 0.875rem; line-height: 1.6; color: #2a3a4a; }
+.pub-framework-cell.goal { background: rgba(27,46,75,0.03); }
+.pub-disclaimer { margin: 64px 0 0; padding: 28px 0; border-top: 1px solid var(--cream-dark); font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); }
+.pub-cta { background: var(--cream); padding: 64px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; }
+.pub-cta h2 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.01em; }
+.pub-cta p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+.pub-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); }
+.btn-secondary:hover { border-color: var(--navy); }
+  .pub-framework-row { grid-template-columns: 1fr; }
+  .pub-framework-cell { border-right: none; }
+  .pub-callout { padding: 28px 24px; }
+.mobile-nav .btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); font-size: 0.8125rem; }
+.pub-intro { padding-top: 56px; }
+.pub-intro + .pub-toc { margin-top: 40px; }
+.pub-cta .btn { justify-content: center; }
 </style>
 <!-- SCHEMA -->
 <script type="application/ld+json">
@@ -297,68 +359,98 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
  <a href="/get-started.html" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Get Started</a>
 </div>
 
-<section class="issue-hero">
+<section class="pub-hero">
   <div class="hero-watermark">STQ</div>
-  <div class="hero-container">
+  <div class="pub-hero-inner">
+    <div class="pub-series">STQ Research - Box Spread Series</div>
     <h1>Box Spread Rates Today.</h1>
-    <p class="issue-subhead">Box spread borrowing costs are set by the options market, not a bank, and they track the U.S. Treasury curve. The benchmarks below refresh every business day.</p>
-    <div class="issue-meta">
-      <span class="meta-category">Live Benchmarks</span>
+    <p class="pub-hero-sub">Box spread borrowing costs are set by the options market, not a bank, and they track the U.S. Treasury curve. The benchmarks below refresh every business day.</p>
+    <div class="pub-meta">
+      <div class="pub-meta-item">Author <span>Akiva Glazerson</span></div>
+      <div class="pub-meta-item">Series <span>Box Spreads</span></div>
+      <div class="pub-meta-item">Read time <span>3 minutes</span></div>
     </div>
   </div>
 </section>
 
-<div class="issue-content">
-  <div class="issue-body">
+<div class="pub-content">
 
+  <section class="pub-section pub-intro">
     <!-- BOX_RATES_TABLE_START : auto-updated daily by scripts/update-box-rates.mjs (U.S. Treasury par yield curve) -->
-    <p class="rates-asof">Benchmark curve as of December 23, 2026</p>
-    <table class="rates-table">
-      <tr><th>Term</th><th>U.S. Treasury par yield</th></tr>
-      <tr><td>1 Year</td><td>4.75%</td></tr>
-      <tr><td>2 Year</td><td>4.86%</td></tr>
-      <tr><td>3 Year</td><td>4.86%</td></tr>
-      <tr><td>4 Year</td><td>4.86%</td></tr>
-      <tr><td>5 Year</td><td>4.87%</td></tr>
-    </table>
-    <!-- BOX_RATES_TABLE_END -->
-    <p class="rates-note">Source: U.S. Treasury daily par yield curve. Implied box spread borrowing rates on broad index options typically price within a few tenths of a percent of these yields; the exact rate depends on term, market conditions, and execution. These are benchmarks, not quotes.</p>
+<p class="rates-asof">Benchmark curve as of December 23, 2026</p>
+<table class="rates-table">
+<tr><th>Term</th><th>U.S. Treasury par yield</th></tr>
+<tr><td>1 Year</td><td>4.75%</td></tr>
+<tr><td>2 Year</td><td>4.86%</td></tr>
+<tr><td>3 Year</td><td>4.86%</td></tr>
+<tr><td>4 Year</td><td>4.86%</td></tr>
+<tr><td>5 Year</td><td>4.87%</td></tr>
+</table>
+<!-- BOX_RATES_TABLE_END -->
+<p class="rates-note">Source: U.S. Treasury daily par yield curve. Implied box spread borrowing rates on broad index options typically price within a few tenths of a percent of these yields; the exact rate depends on term, market conditions, and execution. These are benchmarks, not quotes.</p>
+  </section>
 
+  <nav class="pub-toc">
+    <div class="pub-toc-title">Contents</div>
+    <ol>
+      <li><a href="#how-to-read-this-table">How to read this table</a></li>
+      <li><a href="#why-the-rate-is-set-by-the-market">Why the rate is set by the market</a></li>
+      <li><a href="#what-this-means-in-dollars">What this means in dollars</a></li>
+      <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+  <section class="pub-section" id="how-to-read-this-table">
+    <div class="pub-section-num">Section 01</div>
     <h2>How to read this table</h2>
     <p>A <a href="/box-spreads.html">box spread</a> is a loan built from S&amp;P 500 index options: cash today, one fixed repayment at expiration. Because arbitrageurs compete to earn the risk-free rate on the other side of the trade, the implied borrowing rate tracks the Treasury yield of the matching maturity. Pick your term above, and the number next to it is approximately the market's wholesale cost of money for that period. That, give or take a small spread, is the rate a well-executed box prices at.</p>
+<p>Compare that to what banks charge against the same collateral. Securities-backed lines of credit typically run several points above Treasuries, variable. Margin loans run higher still. The box spread removes the middleman, which is the entire point.</p>
+<div class="compare">
+<div class="compare-head compare-row"><div>Box spread</div><div>SBLOC or margin loan</div></div>
+<div class="compare-body">
+<div class="compare-row"><div><span class="compare-label">Rate</span>Tracks the Treasury curve, set by the options market</div><div><span class="compare-label">Rate</span>Reference rate plus the bank's markup, typically 6.5 to 13%</div></div>
+<div class="compare-row"><div><span class="compare-label">Rate type</span>Fixed for the full term</div><div><span class="compare-label">Rate type</span>Variable, moves whenever the bank's rate moves</div></div>
+<div class="compare-row"><div><span class="compare-label">Payments</span>None until maturity, one fixed repayment</div><div><span class="compare-label">Payments</span>Ongoing interest, often monthly</div></div>
+<div class="compare-row"><div><span class="compare-label">Cost treatment</span>Generally a Section 1256 capital loss that may offset gains</div><div><span class="compare-label">Cost treatment</span>Personal-use interest is rarely deductible</div></div>
+</div>
+</div>
+  </section>
 
-    <p>Compare that to what banks charge against the same collateral. Securities-backed lines of credit typically run several points above Treasuries, variable. Margin loans run higher still. The box spread removes the middleman, which is the entire point.</p>
-
-    <div class="compare">
-      <div class="compare-head compare-row"><div>Box spread</div><div>SBLOC or margin loan</div></div>
-      <div class="compare-body">
-        <div class="compare-row"><div><span class="compare-label">Rate</span>Tracks the Treasury curve, set by the options market</div><div><span class="compare-label">Rate</span>Reference rate plus the bank's markup, typically 6.5 to 13%</div></div>
-        <div class="compare-row"><div><span class="compare-label">Rate type</span>Fixed for the full term</div><div><span class="compare-label">Rate type</span>Variable, moves whenever the bank's rate moves</div></div>
-        <div class="compare-row"><div><span class="compare-label">Payments</span>None until maturity, one fixed repayment</div><div><span class="compare-label">Payments</span>Ongoing interest, often monthly</div></div>
-        <div class="compare-row"><div><span class="compare-label">Cost treatment</span>Generally a Section 1256 capital loss that may offset gains</div><div><span class="compare-label">Cost treatment</span>Personal-use interest is rarely deductible</div></div>
-      </div>
-    </div>
-
+  <section class="pub-section" id="why-the-rate-is-set-by-the-market">
+    <div class="pub-section-num">Section 02</div>
     <h2>Why the rate is set by the market</h2>
     <p>There is no loan officer in a box spread. The four option legs create a fixed payoff at expiration, so whoever buys the other side is simply lending at the implied rate. Index arbitrage desks do this at scale, competing with each other, and that competition pins the rate to Treasuries. A bank's rate committee never enters the picture. That is why the table above, a public government data feed, is a working benchmark for what this financing costs.</p>
+  </section>
 
+  <section class="pub-section" id="what-this-means-in-dollars">
+    <div class="pub-section-num">Section 03</div>
     <h2>What this means in dollars</h2>
     <p>On $1,000,000 borrowed for a year, each percentage point of rate is $10,000. A borrower refinancing a 7.5% SBLOC into a box priced near the 1-year benchmark above keeps the difference, every year, on the same collateral. The <a href="/box-spread-borrowing-guide.html">complete guide</a> walks through the mechanics, the risks, and who this does and does not fit, and the <a href="/insights/insight-box-spread-overlooked-features.html">tax treatment</a> is its own story: the financing cost generally books as a capital loss, which may offset gains regardless of what the money bought.</p>
+  </section>
 
+  <section class="pub-section" id="frequently-asked-questions">
+    <div class="pub-section-num">Section 04</div>
     <h2>Frequently asked questions</h2>
     <div class="faq-item"><h3>What determines box spread rates?</h3><p>The options market. The implied rate is set by arbitrageurs competing to earn the risk-free rate, so it tracks U.S. Treasury yields of the same maturity, typically within a few tenths of a percent. No bank sets or marks up the rate.</p></div>
-    <div class="faq-item"><h3>Are box spread rates fixed or variable?</h3><p>Fixed. The rate locks the moment the trade executes and does not change for the life of the position, whether that is 30 days or several years. SBLOC and margin rates are variable and move with the bank's reference rate.</p></div>
-    <div class="faq-item"><h3>How close are box spread rates to Treasury yields?</h3><p>Historically, implied box rates on broad index options have landed within a few tenths of a percent of comparable-maturity Treasuries. The exact spread varies with term, market conditions, and execution quality.</p></div>
-    <div class="faq-item"><h3>Is the cost tax-deductible?</h3><p>The financing cost is generally treated as a Section 1256 capital loss rather than interest expense, which may offset capital gains regardless of how the money is used. Tax treatment depends on your circumstances; consult your tax adviser.</p></div>
+<div class="faq-item"><h3>Are box spread rates fixed or variable?</h3><p>Fixed. The rate locks the moment the trade executes and does not change for the life of the position, whether that is 30 days or several years. SBLOC and margin rates are variable and move with the bank's reference rate.</p></div>
+<div class="faq-item"><h3>How close are box spread rates to Treasury yields?</h3><p>Historically, implied box rates on broad index options have landed within a few tenths of a percent of comparable-maturity Treasuries. The exact spread varies with term, market conditions, and execution quality.</p></div>
+<div class="faq-item"><h3>Is the cost tax-deductible?</h3><p>The financing cost is generally treated as a Section 1256 capital loss rather than interest expense, which may offset capital gains regardless of how the money is used. Tax treatment depends on your circumstances; consult your tax adviser.</p></div>
+  </section>
 
-    <p style="font-size:0.8125rem;color:rgba(27,46,75,0.45);margin-top:32px;">For informational and educational purposes only. Benchmark yields are published by the U.S. Treasury and change daily; implied box spread rates are not guaranteed and depend on market conditions and execution. Borrowing against securities involves leverage and risk, including the risk of loss greater than anticipated. This is not an offer of credit and not personalized tax, legal, or investment advice.</p>
+  <div class="pub-disclaimer">
+    For informational and educational purposes only. Benchmark yields are published by the U.S. Treasury and change daily; implied box spread rates are not guaranteed and depend on market conditions and execution. Borrowing against securities involves leverage and risk, including the risk of loss greater than anticipated. This is not an offer of credit and not personalized tax, legal, or investment advice.
   </div>
 
-  <div class="issue-cta">
-    <p>Benchmarks are the starting point. Send your current SBLOC or margin statement and we will quote a box spread next to it: the rate, the annual difference in dollars, and the tax treatment.</p>
-    <a href="mailto:info@stqcap.com?subject=Box%20Spread%20Rate%20Quote" class="btn btn-primary">See My Rate</a>
-  </div>
 </div>
+
+<section class="pub-cta">
+  <h2>See Your Rate Side by Side</h2>
+  <p>Benchmarks are the starting point. Send your current SBLOC or margin statement and we will quote a box spread next to it: the rate, the annual difference in dollars, and the tax treatment.</p>
+  <div class="pub-cta-buttons">
+    <a class="btn btn-primary" href="mailto:info@stqcap.com?subject=Box%20Spread%20Rate%20Quote">See My Rate</a>
+    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-secondary">Schedule a Call</a>
+  </div>
+</section>
 
 
 <!-- STQ_RELATED_START -->

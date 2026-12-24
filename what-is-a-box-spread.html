@@ -114,6 +114,68 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
   .nav-links, .nav-client-login, .nav-cta-desktop, .nav-login-dropdown { display: none !important; }
   .nav-toggle { display: flex !important; }
 }
+
+/* research layout (shared with the pillar guides) */
+body { background: var(--white); }
+body::before { display: none; }
+.pub-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.pub-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.pub-series::before { content: ''; width: 24px; height: 1px; background: rgba(240,239,235,0.3); }
+.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--cream); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
+.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 640px; margin-bottom: 40px; }
+.pub-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pub-meta-item { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,239,235,0.4); }
+.pub-meta-item span { color: rgba(240,239,235,0.7); margin-left: 6px; }
+.pub-content { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; background: var(--white); }
+.pub-toc { background: var(--cream); border-left: 3px solid var(--navy); padding: 32px 36px; margin: 56px 0; border-radius: 0 4px 4px 0; position: relative; z-index: 1; }
+.pub-toc-title { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px; }
+.pub-toc ol { list-style: none; counter-reset: toc; }
+.pub-toc li { counter-increment: toc; padding: 6px 0; border-bottom: 1px solid rgba(27,46,75,0.06); }
+.pub-toc li:last-child { border-bottom: none; }
+.pub-toc a { font-size: 0.9375rem; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 12px; transition: color 0.2s ease; }
+.pub-toc a:hover { color: var(--navy-light); }
+.pub-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 700; color: rgba(27,46,75,0.25); min-width: 24px; }
+.pub-section { padding: 64px 0 0; }
+.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.pub-section-num::before { content: ''; width: 24px; height: 1px; background: var(--navy); opacity: 0.3; }
+.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
+.pub-section h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 700; color: var(--navy); margin-top: 32px; margin-bottom: 16px; }
+.pub-section p { font-size: 1.0625rem; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
+.pub-section p:last-child { margin-bottom: 0; }
+.pub-section strong { color: var(--navy); }
+.pub-section a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+.pub-section a:hover { color: var(--navy-light); }
+.pub-callout { background: var(--navy); color: var(--cream); padding: 40px 44px; margin: 40px 0; border-radius: 6px; position: relative; overflow: hidden; }
+.pub-callout::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 60px 60px; }
+.pub-callout-inner { position: relative; z-index: 1; }
+.pub-callout-number { font-family: var(--font-heading); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--cream); letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+.pub-callout-label { font-size: 1rem; color: var(--text-light); line-height: 1.6; max-width: 480px; }
+.pub-callout-footnote { font-size: 0.75rem; color: rgba(240,239,235,0.3); margin-top: 16px; font-style: italic; }
+.pub-framework { border: 1px solid rgba(27,46,75,0.12); border-radius: 6px; overflow: hidden; margin: 32px 0; }
+.pub-framework-header { background: var(--cream-dark); padding: 16px 24px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.pub-framework-row { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; border-bottom: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-row:last-child { border-bottom: none; }
+.pub-framework-cell { padding: 20px 24px; border-right: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-cell:last-child { border-right: none; }
+.pub-framework-cell-label { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+.pub-framework-cell-content { font-size: 0.875rem; line-height: 1.6; color: #2a3a4a; }
+.pub-framework-cell.goal { background: rgba(27,46,75,0.03); }
+.pub-disclaimer { margin: 64px 0 0; padding: 28px 0; border-top: 1px solid var(--cream-dark); font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); }
+.pub-cta { background: var(--cream); padding: 64px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; }
+.pub-cta h2 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.01em; }
+.pub-cta p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+.pub-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); }
+.btn-secondary:hover { border-color: var(--navy); }
+  .pub-framework-row { grid-template-columns: 1fr; }
+  .pub-framework-cell { border-right: none; }
+  .pub-callout { padding: 28px 24px; }
+.mobile-nav .btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); font-size: 0.8125rem; }
+.pub-intro { padding-top: 56px; }
+.pub-intro + .pub-toc { margin-top: 40px; }
+.pub-cta .btn { justify-content: center; }
 </style>
 <!-- SCHEMA -->
 <script type="application/ld+json">
@@ -272,66 +334,100 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
  <a href="/get-started.html" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Get Started</a>
 </div>
 
-<section class="issue-hero">
+<section class="pub-hero">
   <div class="hero-watermark">STQ</div>
-  <div class="hero-container">
+  <div class="pub-hero-inner">
+    <div class="pub-series">STQ Research - Box Spread Series</div>
     <h1>What Is a Box Spread?</h1>
-    <p class="issue-subhead">Four options, one fixed payoff, and a loan with no bank in it. The plain-English explanation of how a box spread works, with a worked example and the honest list of risks.</p>
-    <div class="issue-meta">
-      <span class="meta-category">Explainer</span>
+    <p class="pub-hero-sub">Four options, one fixed payoff, and a loan with no bank in it. The plain-English explanation of how a box spread works, with a worked example and the honest list of risks.</p>
+    <div class="pub-meta">
+      <div class="pub-meta-item">Author <span>Akiva Glazerson</span></div>
+      <div class="pub-meta-item">Series <span>Box Spreads</span></div>
+      <div class="pub-meta-item">Read time <span>5 minutes</span></div>
     </div>
   </div>
 </section>
 
-<div class="issue-content">
-  <div class="issue-body">
-    <p><strong>A box spread is a four-leg options position that pays a fixed, known amount at expiration no matter what the market does.</strong> It combines a bull call spread and a bear put spread on the same underlying, at the same two strike prices, with the same expiration. Because the payoff is locked the day the trade is placed, the position is not really a bet on anything. It is a synthetic loan, and the price it trades at implies an interest rate set by the options market.</p>
+<div class="pub-content">
 
+  <section class="pub-section pub-intro">
+    <p><strong>A box spread is a four-leg options position that pays a fixed, known amount at expiration no matter what the market does.</strong> It combines a bull call spread and a bear put spread on the same underlying, at the same two strike prices, with the same expiration. Because the payoff is locked the day the trade is placed, the position is not really a bet on anything. It is a synthetic loan, and the price it trades at implies an interest rate set by the options market.</p>
+  </section>
+
+  <nav class="pub-toc">
+    <div class="pub-toc-title">Contents</div>
+    <ol>
+      <li><a href="#how-four-options-become-a-loan">How four options become a loan</a></li>
+      <li><a href="#why-the-rate-hugs-the-treasury-curve">Why the rate hugs the Treasury curve</a></li>
+      <li><a href="#the-details-that-matter">The details that matter</a></li>
+      <li><a href="#what-people-actually-use-them-for">What people actually use them for</a></li>
+      <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+  <section class="pub-section" id="how-four-options-become-a-loan">
+    <div class="pub-section-num">Section 01</div>
     <h2>How four options become a loan</h2>
     <p>Take two strikes on the S&amp;P 500 index, say 5,000 and 6,000. Buy the 5,000 call, sell the 6,000 call, buy the 6,000 put, sell the 5,000 put, all expiring the same day. Work through any ending price of the index and the four payoffs always sum to exactly the distance between the strikes: 1,000 points, or $100,000 on standard SPX contracts. Above the top strike, the calls deliver it. Below the bottom strike, the puts do. In between, the pieces add up the same. The market can do anything it likes; the box is worth $100,000 at expiration.</p>
+<p>Now the question is just what that guaranteed $100,000 trades for today. The answer is a bit less, and the discount is the interest rate. Someone who pays $96,000 today to receive $100,000 in two years has lent money at about 2% a year. Someone who sells the same box has borrowed on the same terms.</p>
+<div class="compare">
+<div class="compare-head compare-row"><div>Long box: lending</div><div>Short box: borrowing</div></div>
+<div class="compare-body">
+<div class="compare-row"><div><span class="compare-label">Today</span>Pay cash for the box, slightly below its fixed value</div><div><span class="compare-label">Today</span>Receive cash for the box, slightly below its fixed value</div></div>
+<div class="compare-row"><div><span class="compare-label">At expiration</span>Receive the fixed value</div><div><span class="compare-label">At expiration</span>Pay the fixed value</div></div>
+<div class="compare-row"><div><span class="compare-label">What it is</span>A synthetic bond earning the implied rate</div><div><span class="compare-label">What it is</span>A synthetic loan costing the implied rate</div></div>
+<div class="compare-row"><div><span class="compare-label">Who uses it</span>Cash managers wanting a market-set yield</div><div><span class="compare-label">Who uses it</span>Investors borrowing against a portfolio without a bank</div></div>
+</div>
+</div>
+  </section>
 
-    <p>Now the question is just what that guaranteed $100,000 trades for today. The answer is a bit less, and the discount is the interest rate. Someone who pays $96,000 today to receive $100,000 in two years has lent money at about 2% a year. Someone who sells the same box has borrowed on the same terms.</p>
-
-    <div class="compare">
-      <div class="compare-head compare-row"><div>Long box: lending</div><div>Short box: borrowing</div></div>
-      <div class="compare-body">
-        <div class="compare-row"><div><span class="compare-label">Today</span>Pay cash for the box, slightly below its fixed value</div><div><span class="compare-label">Today</span>Receive cash for the box, slightly below its fixed value</div></div>
-        <div class="compare-row"><div><span class="compare-label">At expiration</span>Receive the fixed value</div><div><span class="compare-label">At expiration</span>Pay the fixed value</div></div>
-        <div class="compare-row"><div><span class="compare-label">What it is</span>A synthetic bond earning the implied rate</div><div><span class="compare-label">What it is</span>A synthetic loan costing the implied rate</div></div>
-        <div class="compare-row"><div><span class="compare-label">Who uses it</span>Cash managers wanting a market-set yield</div><div><span class="compare-label">Who uses it</span>Investors borrowing against a portfolio without a bank</div></div>
-      </div>
-    </div>
-
+  <section class="pub-section" id="why-the-rate-hugs-the-treasury-curve">
+    <div class="pub-section-num">Section 02</div>
     <h2>Why the rate hugs the Treasury curve</h2>
     <p>The box's payoff is fixed, so holding it is economically the same as holding a Treasury bill of the same maturity. If boxes ever priced to yield meaningfully more than Treasuries, arbitrage desks would buy them in size; meaningfully less, and they would sell them and buy the Treasury. That competition pins the implied rate to the <a href="/box-spread-rates.html">Treasury curve</a>, usually within a few tenths of a percent. No committee sets this rate. The market does, continuously.</p>
+<div class="pull-quote">
+<p>A box spread is not a bet. It is a loan wearing an options costume, priced by arbitrage instead of a bank.</p>
+</div>
+  </section>
 
-    <div class="pull-quote">
-      <p>A box spread is not a bet. It is a loan wearing an options costume, priced by arbitrage instead of a bank.</p>
-    </div>
-
+  <section class="pub-section" id="the-details-that-matter">
+    <div class="pub-section-num">Section 03</div>
     <h2>The details that matter</h2>
     <p><strong>European-style options only.</strong> Boxes are built on index options like SPX or XSP because they cannot be exercised early. On American-style options, such as single stocks, early assignment can tear the fixed payoff apart. This is the classic retail mistake with box spreads, and it is entirely avoidable.</p>
-    <p><strong>Margin, not magic.</strong> A short box is real leverage in a margin account. The amount you can borrow is limited by your portfolio's value, and a deep drawdown in the collateral is a real risk, the same as any borrowing against securities.</p>
-    <p><strong>Execution is part of the rate.</strong> Four legs means four bid-ask spreads. Traded carelessly, the costs eat the advantage; traded well, as a single complex order, the all-in rate stays near the benchmark. This is where professionals earn their keep.</p>
-    <p><strong>The tax wrinkle.</strong> On broad-based index options, the borrowing cost of a short box is generally treated as a Section 1256 capital loss rather than interest, with consequences worth understanding: the <a href="/insights/insight-box-spread-overlooked-features.html">full explanation is here</a>. Treatment depends on your circumstances; consult your tax adviser.</p>
+<p><strong>Margin, not magic.</strong> A short box is real leverage in a margin account. The amount you can borrow is limited by your portfolio's value, and a deep drawdown in the collateral is a real risk, the same as any borrowing against securities.</p>
+<p><strong>Execution is part of the rate.</strong> Four legs means four bid-ask spreads. Traded carelessly, the costs eat the advantage; traded well, as a single complex order, the all-in rate stays near the benchmark. This is where professionals earn their keep.</p>
+<p><strong>The tax wrinkle.</strong> On broad-based index options, the borrowing cost of a short box is generally treated as a Section 1256 capital loss rather than interest, with consequences worth understanding: the <a href="/insights/insight-box-spread-overlooked-features.html">full explanation is here</a>. Treatment depends on your circumstances; consult your tax adviser.</p>
+  </section>
 
+  <section class="pub-section" id="what-people-actually-use-them-for">
+    <div class="pub-section-num">Section 04</div>
     <h2>What people actually use them for</h2>
     <p>On the borrowing side: refinancing a <a href="/insights/insight-box-spread-vs-sbloc.html">securities-backed line of credit</a> at a lower fixed rate, funding a house or a tax bill without selling appreciated stock, and general portfolio financing at near-Treasury cost. On the lending side: parking institutional cash at a market-set yield. The complete practitioner's view, including who it does not fit, is in the <a href="/box-spread-borrowing-guide.html">box spread borrowing guide</a> and on the <a href="/box-spreads.html">box spread financing</a> page, which carries benchmarks updated every business day.</p>
+  </section>
 
+  <section class="pub-section" id="frequently-asked-questions">
+    <div class="pub-section-num">Section 05</div>
     <h2>Frequently asked questions</h2>
     <div class="faq-item"><h3>What is a box spread in simple terms?</h3><p>Four options that together pay a fixed amount at expiration regardless of the market. Because the payoff is fixed, the position works like a loan: cash now against a known repayment later, with the interest rate set by the options market rather than a bank.</p></div>
-    <div class="faq-item"><h3>What is the difference between a long box and a short box?</h3><p>A long box pays cash today and receives the fixed value at expiration: synthetic lending. A short box receives cash today and pays the fixed value at expiration: synthetic borrowing. Two sides of the same loan.</p></div>
-    <div class="faq-item"><h3>Why European-style index options?</h3><p>They cannot be exercised early, which keeps the payoff truly fixed. Boxes on American-style options carry early-assignment risk that can break the structure, which is why practitioners build them on SPX or XSP.</p></div>
-    <div class="faq-item"><h3>Are box spreads risk-free?</h3><p>The expiration payoff is fixed, but a short box is leverage: it needs a margin account, the collateral can fall, exiting early depends on market prices, and execution and structure mistakes are possible. Fixed payoff is not the same as no risk.</p></div>
+<div class="faq-item"><h3>What is the difference between a long box and a short box?</h3><p>A long box pays cash today and receives the fixed value at expiration: synthetic lending. A short box receives cash today and pays the fixed value at expiration: synthetic borrowing. Two sides of the same loan.</p></div>
+<div class="faq-item"><h3>Why European-style index options?</h3><p>They cannot be exercised early, which keeps the payoff truly fixed. Boxes on American-style options carry early-assignment risk that can break the structure, which is why practitioners build them on SPX or XSP.</p></div>
+<div class="faq-item"><h3>Are box spreads risk-free?</h3><p>The expiration payoff is fixed, but a short box is leverage: it needs a margin account, the collateral can fall, exiting early depends on market prices, and execution and structure mistakes are possible. Fixed payoff is not the same as no risk.</p></div>
+  </section>
 
-    <p style="font-size:0.8125rem;color:rgba(27,46,75,0.45);margin-top:32px;">For informational and educational purposes only. Figures and strikes are illustrative, not quotes. Borrowing against securities involves leverage and risk, including losses greater than anticipated and potential forced liquidation of collateral. Implied rates vary with market conditions and execution. Tax treatment depends on your circumstances; consult your tax adviser. This is not an offer of credit and not personalized tax, legal, or investment advice.</p>
+  <div class="pub-disclaimer">
+    For informational and educational purposes only. Figures and strikes are illustrative, not quotes. Borrowing against securities involves leverage and risk, including losses greater than anticipated and potential forced liquidation of collateral. Implied rates vary with market conditions and execution. Tax treatment depends on your circumstances; consult your tax adviser. This is not an offer of credit and not personalized tax, legal, or investment advice.
   </div>
 
-  <div class="issue-cta">
-    <p>Understand the structure and want to see it priced for your portfolio? Send your statement, or your current SBLOC rate, and we will show you the box spread quote next to it.</p>
-    <a href="mailto:info@stqcap.com?subject=Box%20Spread%20Question" class="btn btn-primary">Ask STQ</a>
-  </div>
 </div>
+
+<section class="pub-cta">
+  <h2>See a Box Spread Priced for You</h2>
+  <p>Understand the structure and want to see it priced for your portfolio? Send your statement, or your current SBLOC rate, and we will show you the box spread quote next to it.</p>
+  <div class="pub-cta-buttons">
+    <a class="btn btn-primary" href="mailto:info@stqcap.com?subject=Box%20Spread%20Question">Ask STQ</a>
+    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-secondary">Schedule a Call</a>
+  </div>
+</section>
 
 
 <!-- STQ_RELATED_START -->

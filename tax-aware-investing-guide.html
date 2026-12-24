@@ -126,6 +126,68 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
   .nav-links, .nav-client-login, .nav-cta-desktop, .nav-login-dropdown { display: none !important; }
   .nav-toggle { display: flex !important; }
 }
+
+/* research layout (shared with the pillar guides) */
+body { background: var(--white); }
+body::before { display: none; }
+.pub-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.pub-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.pub-series::before { content: ''; width: 24px; height: 1px; background: rgba(240,239,235,0.3); }
+.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--cream); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
+.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 640px; margin-bottom: 40px; }
+.pub-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pub-meta-item { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,239,235,0.4); }
+.pub-meta-item span { color: rgba(240,239,235,0.7); margin-left: 6px; }
+.pub-content { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; background: var(--white); }
+.pub-toc { background: var(--cream); border-left: 3px solid var(--navy); padding: 32px 36px; margin: 56px 0; border-radius: 0 4px 4px 0; position: relative; z-index: 1; }
+.pub-toc-title { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px; }
+.pub-toc ol { list-style: none; counter-reset: toc; }
+.pub-toc li { counter-increment: toc; padding: 6px 0; border-bottom: 1px solid rgba(27,46,75,0.06); }
+.pub-toc li:last-child { border-bottom: none; }
+.pub-toc a { font-size: 0.9375rem; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 12px; transition: color 0.2s ease; }
+.pub-toc a:hover { color: var(--navy-light); }
+.pub-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 700; color: rgba(27,46,75,0.25); min-width: 24px; }
+.pub-section { padding: 64px 0 0; }
+.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.pub-section-num::before { content: ''; width: 24px; height: 1px; background: var(--navy); opacity: 0.3; }
+.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
+.pub-section h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 700; color: var(--navy); margin-top: 32px; margin-bottom: 16px; }
+.pub-section p { font-size: 1.0625rem; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
+.pub-section p:last-child { margin-bottom: 0; }
+.pub-section strong { color: var(--navy); }
+.pub-section a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+.pub-section a:hover { color: var(--navy-light); }
+.pub-callout { background: var(--navy); color: var(--cream); padding: 40px 44px; margin: 40px 0; border-radius: 6px; position: relative; overflow: hidden; }
+.pub-callout::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 60px 60px; }
+.pub-callout-inner { position: relative; z-index: 1; }
+.pub-callout-number { font-family: var(--font-heading); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--cream); letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+.pub-callout-label { font-size: 1rem; color: var(--text-light); line-height: 1.6; max-width: 480px; }
+.pub-callout-footnote { font-size: 0.75rem; color: rgba(240,239,235,0.3); margin-top: 16px; font-style: italic; }
+.pub-framework { border: 1px solid rgba(27,46,75,0.12); border-radius: 6px; overflow: hidden; margin: 32px 0; }
+.pub-framework-header { background: var(--cream-dark); padding: 16px 24px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.pub-framework-row { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; border-bottom: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-row:last-child { border-bottom: none; }
+.pub-framework-cell { padding: 20px 24px; border-right: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-cell:last-child { border-right: none; }
+.pub-framework-cell-label { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+.pub-framework-cell-content { font-size: 0.875rem; line-height: 1.6; color: #2a3a4a; }
+.pub-framework-cell.goal { background: rgba(27,46,75,0.03); }
+.pub-disclaimer { margin: 64px 0 0; padding: 28px 0; border-top: 1px solid var(--cream-dark); font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); }
+.pub-cta { background: var(--cream); padding: 64px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; }
+.pub-cta h2 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.01em; }
+.pub-cta p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+.pub-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); }
+.btn-secondary:hover { border-color: var(--navy); }
+  .pub-framework-row { grid-template-columns: 1fr; }
+  .pub-framework-cell { border-right: none; }
+  .pub-callout { padding: 28px 24px; }
+.mobile-nav .btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); font-size: 0.8125rem; }
+.pub-intro { padding-top: 56px; }
+.pub-intro + .pub-toc { margin-top: 40px; }
+.pub-cta .btn { justify-content: center; }
 </style>
 <!-- SCHEMA -->
 <script type="application/ld+json">
@@ -293,123 +355,142 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; }
  <a href="/get-started.html" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Get Started</a>
 </div>
 
-<section class="issue-hero">
+<section class="pub-hero">
   <div class="hero-watermark">STQ</div>
-  <div class="hero-container">
+  <div class="pub-hero-inner">
+    <div class="pub-series">STQ Research - Tax Strategy Series</div>
     <h1>Tax-Aware Investing: How to Keep More of What You Earn</h1>
-    <p class="issue-subhead">The only return that matters is the one you keep after tax. Most portfolios are built as if taxes do not exist. This is the complete guide to building one that treats them as the cost they are, and the strategies that turn that discipline into real after-tax wealth.</p>
-    <div class="issue-meta">
-      <span class="meta-category">Tax-Aware Investing</span>
-      <span class="meta-dot"></span>
-      <span class="meta-date">Updated June 2026</span>
+    <p class="pub-hero-sub">The only return that matters is the one you keep after tax. Most portfolios are built as if taxes do not exist. This is the complete guide to building one that treats them as the cost they are, and the strategies that turn that discipline into real after-tax wealth.</p>
+    <div class="pub-meta">
+      <div class="pub-meta-item">Author <span>Akiva Glazerson</span></div>
+      <div class="pub-meta-item">Series <span>Tax Strategy</span></div>
+      <div class="pub-meta-item">Read time <span>5 minutes</span></div>
     </div>
   </div>
 </section>
 
-<div class="issue-content">
-  <div class="toc" aria-label="Table of contents">
-    <h2>On this page</h2>
-    <ol>
-      <li><a href="#what">What tax-aware investing is</a></li>
-      <li><a href="#why">Why after-tax is the only number that matters</a></li>
-      <li><a href="#strategies">The core strategies</a></li>
-      <li><a href="#together">How they compound together</a></li>
-      <li><a href="#who">Who it is for</a></li>
-      <li><a href="#faq">Frequently asked questions</a></li>
-    </ol>
-  </div>
+<div class="pub-content">
 
-  <div class="issue-body">
+  <section class="pub-section pub-intro">
     <p>Two investors buy the same portfolio on the same day. Same holdings, same contributions, same gross return for thirty years. One ends up significantly wealthier than the other. The difference is not skill, and it is not luck. It is tax.</p>
-    <p>Most portfolios are built as if taxes happen to someone else. Assets are selected for their pre-tax return, dropped into whatever account is convenient, and left to generate taxable events nobody planned for. Tax-aware investing is the opposite discipline. It treats tax as a cost to be managed at every decision, and over a lifetime that discipline compounds into a number large enough to change the outcome.</p>
+<p>Most portfolios are built as if taxes happen to someone else. Assets are selected for their pre-tax return, dropped into whatever account is convenient, and left to generate taxable events nobody planned for. Tax-aware investing is the opposite discipline. It treats tax as a cost to be managed at every decision, and over a lifetime that discipline compounds into a number large enough to change the outcome.</p>
+  </section>
 
-    <h2 id="what">What Tax-Aware Investing Is</h2>
+  <nav class="pub-toc">
+    <div class="pub-toc-title">Contents</div>
+    <ol>
+      <li><a href="#what">What Tax-Aware Investing Is</a></li>
+      <li><a href="#why">Why After-Tax Is the Only Number That Matters</a></li>
+      <li><a href="#strategies">The Core Strategies</a></li>
+      <li><a href="#together">How They Compound Together</a></li>
+      <li><a href="#who">Who It Is For</a></li>
+      <li><a href="#faq">Frequently Asked Questions</a></li>
+    </ol>
+  </nav>
+
+  <section class="pub-section" id="what">
+    <div class="pub-section-num">Section 01</div>
+    <h2>What Tax-Aware Investing Is</h2>
     <p>Tax-aware investing is portfolio management that optimizes for <strong>after-tax return</strong> rather than pre-tax return. The market exposure can be identical to a conventional portfolio. What changes is everything around it: which account holds each asset, when losses are realized, which vehicle is used, and how liquidity is raised. Each of those decisions has a tax consequence, and managing them deliberately is where the value comes from.</p>
-    <div class="pull-quote">
-      <p>Gross return is what an asset earns. After-tax return is what you keep. They are not the same number, and only one of them pays for your life.</p>
-    </div>
-
-    <h2 id="why">Why After-Tax Is the Only Number That Matters</h2>
-    <p>Tax drag is silent. It does not appear on a statement as a line item. It shows up as a smaller number years later, quietly, every time a fund distributes a gain, a position is sold without offsetting losses, or income lands in the wrong account. That is what makes it dangerous: a cost you cannot see is a cost you cannot manage.</p>
-    <p>Most advisors compare strategies on a pre-tax basis, which treats two very different outcomes as if they were the same. We treat any gross comparison as incomplete. The question is never simply what a strategy earns. It is what it earns after the IRS takes its share, because that is the only money that compounds for you.</p>
-
-    <h2 id="strategies">The Core Strategies</h2>
-    <p>Tax-aware investing is not a single move. It is a set of strategies that each address a different point where tax is created or saved. Used together, they reinforce one another.</p>
-
-    <div class="strategy-card">
-      <h3>Asset Location</h3>
-      <p>The same investment held in the wrong account type can cost years of compounding. Placing tax-inefficient assets in tax-advantaged accounts and tax-efficient assets in taxable accounts is the closest thing to a free optimization in investing.</p>
-      <a href="/asset-location.html">Read the full asset location guide</a>
-    </div>
-
-    <div class="strategy-card">
-      <h3>Tax-Loss Harvesting and the Loss Bank</h3>
-      <p>Every time a position dips below cost basis, that loss can be harvested and banked, ready to offset a future gain from a business exit, an RSU vest, or a real estate sale. Started early, it becomes one of the most valuable tax assets a high earner can own.</p>
-      <a href="/tax-loss-harvesting.html">Read the full tax-loss harvesting guide</a>
-    </div>
-
-    <div class="strategy-card">
-      <h3>Direct Indexing</h3>
-      <p>Owning the individual stocks in an index, rather than a fund that holds them for you, lets you harvest losses at the security level, even in a year the index is up. It is index exposure with a tax engine running underneath it. See <a href="/how-direct-indexing-works.html">How Direct Indexing Works</a> for the step-by-step visual.</p>
-      <a href="/insights/insight-direct-indexing.html">Read more on direct indexing</a>
-    </div>
-
-    <div style="position:relative;width:100%;aspect-ratio:1200/675;margin:8px 0 24px;border-radius:8px;overflow:hidden;border:1px solid rgba(27,46,75,0.1);background:var(--cream);">
-      <iframe src="/direct-indexing-animation.html" title="How direct indexing works: harvesting losses while tracking the index" loading="lazy" scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;"></iframe>
-    </div>
-
-    <div class="strategy-card">
-      <h3>Box Spread Borrowing</h3>
-      <p>When you need cash, selling appreciated assets triggers tax. Box spread borrowing lets you raise liquidity against your portfolio at a market-set rate near Treasuries, with no forced selling and interest that is potentially tax-deductible.</p>
-      <a href="/box-spread-borrowing-guide.html">Read the complete box spread guide</a>
-    </div>
-
-    <div class="strategy-card">
-      <h3>Concentrated Position Management</h3>
-      <p>A single large position is both an asset and a risk, and selling it can hand a fortune to the IRS. Collars, prepaid forwards, 351 exchanges, and harvested losses can reduce the risk and the tax cost at the same time. See the full guide: <a href="/concentrated-stock-positions.html">What to Do With a Concentrated Stock Position</a>.</p>
-      <a href="/insights/insight-section-351-exchange-spacex.html">Read more on concentrated positions</a>
-    </div>
-
-    <div class="strategy-card">
-      <h3>Tax-Efficient Vehicles</h3>
-      <p>Structure has real tax consequences. No-distribution ETFs, 351 exchanges, and donor-advised funds can defer taxable events, convert income character, or eliminate capital gains entirely on the right assets.</p>
-      <a href="/insights/insight-no-distribution-etf-2026-05-19.html">Read more on tax-aware vehicles</a>
-    </div>
-
-    <h2 id="together">How They Compound Together</h2>
-    <p>The strategies are not a menu you pick one from. They feed each other. Direct indexing and long-short harvesting fill the same loss bank. Those banked losses offset the gain when a concentrated position is finally diversified. Box spread borrowing raises cash without realizing gains, so the loss bank stays intact for when it is needed most. Asset location decides where each of these lives so the tax treatment is never wasted. Run as a system, each strategy makes the others more powerful.</p>
-
-    <h2 id="who">Who It Is For</h2>
-    <p>The value of tax-aware investing scales with two things: your marginal tax rate and the size of your taxable portfolio. It matters most for high-income investors, those with significant assets outside retirement accounts, and anyone facing large gains from a business sale, equity compensation, real estate, or a concentrated stock position. The larger the potential tax bill, the more there is to manage, and the more a deliberate approach is worth.</p>
-    <p>If your assets sit entirely in tax-advantaged accounts, much of this is moot. But for investors with real taxable exposure and a tax rate that makes gains painful, after-tax management is one of the highest-value things a portfolio can do.</p>
-
-    <h2 id="faq">Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <h3>What is tax-aware investing?</h3>
-      <p>Portfolio management that optimizes for after-tax return rather than pre-tax return, treating tax as a cost to manage at every decision: which account holds each asset, when losses are harvested, which vehicle is used, and how liquidity is raised.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How is it different from regular investing?</h3>
-      <p>Regular investing focuses on gross return. Tax-aware investing focuses on what you keep after tax. The same market exposure, managed for tax, can deliver a materially higher after-tax result.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What are the core strategies?</h3>
-      <p>Asset location, tax-loss harvesting and the loss bank, direct indexing, concentrated position management, tax-efficient vehicles, and tax-aware financing such as box spread borrowing instead of selling appreciated assets.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Who benefits most?</h3>
-      <p>High-income investors and those with large taxable accounts, because the value scales with the tax rate and portfolio size. Anyone facing a large gain from a business exit, equity compensation, or a concentrated position has the most to gain.</p>
-    </div>
-  </div>
-
-  <div class="issue-cta">
-    <h2>See What Tax-Aware Management Could Keep for You</h2>
-    <p>We build every portfolio around after-tax return. Let's look at what a tax-aware approach could mean for your specific situation.</p>
-    <a href="mailto:info@stqcap.com?subject=Tax-Aware%20Investing%20Inquiry" class="btn btn-white">Request a Portfolio Diagnostic</a>
-  </div>
-
-  <div class="disclaimer-box">For informational purposes only. Not investment, tax, or legal advice. Tax treatment depends on your individual circumstances and current law, and the strategies described involve risk, including the potential for loss. Consult a qualified advisor before implementing any strategy.</div>
+<div class="pull-quote">
+<p>Gross return is what an asset earns. After-tax return is what you keep. They are not the same number, and only one of them pays for your life.</p>
 </div>
+  </section>
+
+  <section class="pub-section" id="why">
+    <div class="pub-section-num">Section 02</div>
+    <h2>Why After-Tax Is the Only Number That Matters</h2>
+    <p>Tax drag is silent. It does not appear on a statement as a line item. It shows up as a smaller number years later, quietly, every time a fund distributes a gain, a position is sold without offsetting losses, or income lands in the wrong account. That is what makes it dangerous: a cost you cannot see is a cost you cannot manage.</p>
+<p>Most advisors compare strategies on a pre-tax basis, which treats two very different outcomes as if they were the same. We treat any gross comparison as incomplete. The question is never simply what a strategy earns. It is what it earns after the IRS takes its share, because that is the only money that compounds for you.</p>
+  </section>
+
+  <section class="pub-section" id="strategies">
+    <div class="pub-section-num">Section 03</div>
+    <h2>The Core Strategies</h2>
+    <p>Tax-aware investing is not a single move. It is a set of strategies that each address a different point where tax is created or saved. Used together, they reinforce one another.</p>
+<div class="strategy-card">
+<h3>Asset Location</h3>
+<p>The same investment held in the wrong account type can cost years of compounding. Placing tax-inefficient assets in tax-advantaged accounts and tax-efficient assets in taxable accounts is the closest thing to a free optimization in investing.</p>
+<a href="/asset-location.html">Read the full asset location guide</a>
+</div>
+<div class="strategy-card">
+<h3>Tax-Loss Harvesting and the Loss Bank</h3>
+<p>Every time a position dips below cost basis, that loss can be harvested and banked, ready to offset a future gain from a business exit, an RSU vest, or a real estate sale. Started early, it becomes one of the most valuable tax assets a high earner can own.</p>
+<a href="/tax-loss-harvesting.html">Read the full tax-loss harvesting guide</a>
+</div>
+<div class="strategy-card">
+<h3>Direct Indexing</h3>
+<p>Owning the individual stocks in an index, rather than a fund that holds them for you, lets you harvest losses at the security level, even in a year the index is up. It is index exposure with a tax engine running underneath it. See <a href="/how-direct-indexing-works.html">How Direct Indexing Works</a> for the step-by-step visual.</p>
+<a href="/insights/insight-direct-indexing.html">Read more on direct indexing</a>
+</div>
+<div style="position:relative;width:100%;aspect-ratio:1200/675;margin:8px 0 24px;border-radius:8px;overflow:hidden;border:1px solid rgba(27,46,75,0.1);background:var(--cream);">
+<iframe loading="lazy" scrolling="no" src="/direct-indexing-animation.html" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;" title="How direct indexing works: harvesting losses while tracking the index"></iframe>
+</div>
+<div class="strategy-card">
+<h3>Box Spread Borrowing</h3>
+<p>When you need cash, selling appreciated assets triggers tax. Box spread borrowing lets you raise liquidity against your portfolio at a market-set rate near Treasuries, with no forced selling and interest that is potentially tax-deductible.</p>
+<a href="/box-spread-borrowing-guide.html">Read the complete box spread guide</a>
+</div>
+<div class="strategy-card">
+<h3>Concentrated Position Management</h3>
+<p>A single large position is both an asset and a risk, and selling it can hand a fortune to the IRS. Collars, prepaid forwards, 351 exchanges, and harvested losses can reduce the risk and the tax cost at the same time. See the full guide: <a href="/concentrated-stock-positions.html">What to Do With a Concentrated Stock Position</a>.</p>
+<a href="/insights/insight-section-351-exchange-spacex.html">Read more on concentrated positions</a>
+</div>
+<div class="strategy-card">
+<h3>Tax-Efficient Vehicles</h3>
+<p>Structure has real tax consequences. No-distribution ETFs, 351 exchanges, and donor-advised funds can defer taxable events, convert income character, or eliminate capital gains entirely on the right assets.</p>
+<a href="/insights/insight-no-distribution-etf-2026-05-19.html">Read more on tax-aware vehicles</a>
+</div>
+  </section>
+
+  <section class="pub-section" id="together">
+    <div class="pub-section-num">Section 04</div>
+    <h2>How They Compound Together</h2>
+    <p>The strategies are not a menu you pick one from. They feed each other. Direct indexing and long-short harvesting fill the same loss bank. Those banked losses offset the gain when a concentrated position is finally diversified. Box spread borrowing raises cash without realizing gains, so the loss bank stays intact for when it is needed most. Asset location decides where each of these lives so the tax treatment is never wasted. Run as a system, each strategy makes the others more powerful.</p>
+  </section>
+
+  <section class="pub-section" id="who">
+    <div class="pub-section-num">Section 05</div>
+    <h2>Who It Is For</h2>
+    <p>The value of tax-aware investing scales with two things: your marginal tax rate and the size of your taxable portfolio. It matters most for high-income investors, those with significant assets outside retirement accounts, and anyone facing large gains from a business sale, equity compensation, real estate, or a concentrated stock position. The larger the potential tax bill, the more there is to manage, and the more a deliberate approach is worth.</p>
+<p>If your assets sit entirely in tax-advantaged accounts, much of this is moot. But for investors with real taxable exposure and a tax rate that makes gains painful, after-tax management is one of the highest-value things a portfolio can do.</p>
+  </section>
+
+  <section class="pub-section" id="faq">
+    <div class="pub-section-num">Section 06</div>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+<h3>What is tax-aware investing?</h3>
+<p>Portfolio management that optimizes for after-tax return rather than pre-tax return, treating tax as a cost to manage at every decision: which account holds each asset, when losses are harvested, which vehicle is used, and how liquidity is raised.</p>
+</div>
+<div class="faq-item">
+<h3>How is it different from regular investing?</h3>
+<p>Regular investing focuses on gross return. Tax-aware investing focuses on what you keep after tax. The same market exposure, managed for tax, can deliver a materially higher after-tax result.</p>
+</div>
+<div class="faq-item">
+<h3>What are the core strategies?</h3>
+<p>Asset location, tax-loss harvesting and the loss bank, direct indexing, concentrated position management, tax-efficient vehicles, and tax-aware financing such as box spread borrowing instead of selling appreciated assets.</p>
+</div>
+<div class="faq-item">
+<h3>Who benefits most?</h3>
+<p>High-income investors and those with large taxable accounts, because the value scales with the tax rate and portfolio size. Anyone facing a large gain from a business exit, equity compensation, or a concentrated position has the most to gain.</p>
+</div>
+  </section>
+
+  <div class="pub-disclaimer">
+    For informational purposes only. Not investment, tax, or legal advice. Tax treatment depends on your individual circumstances and current law, and the strategies described involve risk, including the potential for loss. Consult a qualified advisor before implementing any strategy.
+  </div>
+
+</div>
+
+<section class="pub-cta">
+  <h2>See What Tax-Aware Management Could Keep for You</h2>
+  <p>We build every portfolio around after-tax return. Let's look at what a tax-aware approach could mean for your specific situation.</p>
+  <div class="pub-cta-buttons">
+    <a class="btn btn-primary" href="mailto:info@stqcap.com?subject=Tax-Aware%20Investing%20Inquiry">Request a Portfolio Diagnostic</a>
+    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-secondary">Schedule a Call</a>
+  </div>
+</section>
 
 
 <!-- STQ_RELATED_START -->
