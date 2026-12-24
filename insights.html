@@ -59,6 +59,11 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgb
 .filter-label { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-right: 8px; }
 .filter-btn { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 18px; border-radius: 4px; border: 1px solid rgba(27,46,75,0.15); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; }
 .filter-btn:hover, .filter-btn.active { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.guides-section { padding: 72px 0 24px; position: relative; z-index: 1; scroll-margin-top: 72px; }
+.guides-head { margin-bottom: 32px; }
+.guides-label { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; }
+.guides-head h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 8px; }
+.guides-head p { font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
 .issues-section { padding: 64px 0 120px; position: relative; z-index: 1; }
 .issues-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
 .issue-card { background: var(--white); border: 1px solid rgba(27,46,75,0.08); border-radius: 6px; text-decoration: none; display: block; position: relative; overflow: hidden; transition: all 0.3s var(--ease); padding: 28px; }
@@ -256,7 +261,6 @@ function handleInsightGate(e) {
  <a href="https://stqcap.com/#solutions">Solutions</a>
  <a href="https://stqcap.com/#about">About</a>
  <a href="/insights.html">Insights</a>
- <a href="/research.html" >Research</a>
  <a href="/direct-indexing.html">Direct Indexing</a>
  <a href="/box-spreads.html">Synthetic Financing</a>
  <a href="/stq-consulting.html">Consulting</a>
@@ -294,7 +298,6 @@ function handleInsightGate(e) {
  <a href="https://stqcap.com/#solutions" onclick="this.parentElement.classList.remove('active')">Solutions</a>
  <a href="https://stqcap.com/#about" onclick="this.parentElement.classList.remove('active')">About</a>
  <a href="/insights.html" onclick="this.parentElement.classList.remove('active')">Insights</a>
- <a href="/research.html" onclick="this.parentElement.classList.remove(&quot;active&quot;)">Research</a>
  <a href="/direct-indexing.html" onclick="this.parentElement.classList.remove('active')">Direct Indexing</a>
  <a href="/box-spreads.html" onclick="this.parentElement.classList.remove('active')">Synthetic Financing</a>
  <a href="/stq-consulting.html" onclick="this.parentElement.classList.remove('active')">Consulting</a>
@@ -314,6 +317,17 @@ function handleInsightGate(e) {
  </div>
  </div>
 </section>
+<section class="guides-section" id="guides">
+ <div class="container">
+ <div class="guides-head">
+ <div class="guides-label">Guides</div>
+ <h2>The deep dives.</h2>
+ <p>Long-form guides on box spreads, direct indexing and tax-aware investing.</p>
+ </div>
+ <div class="issues-grid"><a class="issue-card" href="/what-is-a-box-spread.html"><div class="issue-card-meta"><span class="issue-card-tag">Box Spreads</span></div><div class="issue-card-title">What Is a Box Spread?</div><div class="issue-card-preview">Four options, one fixed payoff, and a loan with no bank in it. The plain-English version, with a worked example and the risks.</div><div class="issue-card-footer"><div class="issue-card-read">5 min read</div></div></a><a class="issue-card" href="/box-spread-borrowing-guide.html"><div class="issue-card-meta"><span class="issue-card-tag">Box Spreads</span></div><div class="issue-card-title">Box Spread Borrowing: The Complete Guide</div><div class="issue-card-preview">How borrowing against a portfolio with a box spread works, what it costs, how it is taxed, and when it is the wrong call.</div><div class="issue-card-footer"><div class="issue-card-read">6 min read</div></div></a><a class="issue-card" href="/box-spread-rates.html"><div class="issue-card-meta"><span class="issue-card-tag">Box Spreads</span></div><div class="issue-card-title">Box Spread Rates Today</div><div class="issue-card-preview">The Treasury benchmarks box spread borrowing tracks, refreshed every business day, and what they mean in dollars.</div><div class="issue-card-footer"><div class="issue-card-read">3 min read</div></div></a><a class="issue-card" href="/tax-aware-investing-guide.html"><div class="issue-card-meta"><span class="issue-card-tag">Tax Strategy</span></div><div class="issue-card-title">Tax-Aware Investing: How to Keep More of What You Earn</div><div class="issue-card-preview">Harvesting, asset location and gain management, and how they work together on an after-tax basis.</div><div class="issue-card-footer"><div class="issue-card-read">5 min read</div></div></a><a class="issue-card" href="/research-direct-indexing.html"><div class="issue-card-meta"><span class="issue-card-tag">Direct Indexing</span></div><div class="issue-card-title">Index Investing Is Smart. Direct Indexing Is Smarter.</div><div class="issue-card-preview">Same market exposure, more control, and a tax engine that can work in your favor through the year.</div><div class="issue-card-footer"><div class="issue-card-read">12 min read</div></div></a><a class="issue-card" href="/how-direct-indexing-works.html"><div class="issue-card-meta"><span class="issue-card-tag">Direct Indexing</span></div><div class="issue-card-title">How Direct Indexing Works</div><div class="issue-card-preview">An animated walkthrough, from buying the index to harvesting losses.</div><div class="issue-card-footer"><div class="issue-card-read">3 min read</div></div></a><a class="issue-card" href="/tax-loss-harvesting.html"><div class="issue-card-meta"><span class="issue-card-tag">Tax Strategy</span></div><div class="issue-card-title">Tax-Loss Harvesting: Building a Loss Bank</div><div class="issue-card-preview">Why harvesting all year beats a December scramble, and how banked losses get used.</div><div class="issue-card-footer"><div class="issue-card-read">10 min read</div></div></a><a class="issue-card" href="/long-short-tax-loss-harvesting.html"><div class="issue-card-meta"><span class="issue-card-tag">Tax Strategy</span></div><div class="issue-card-title">Long/Short Tax-Loss Harvesting</div><div class="issue-card-preview">When standard harvesting stalls, a long/short extension can keep producing losses. The mechanics, costs and risks.</div><div class="issue-card-footer"><div class="issue-card-read">9 min read</div></div></a><a class="issue-card" href="/asset-location.html"><div class="issue-card-meta"><span class="issue-card-tag">Tax Strategy</span></div><div class="issue-card-title">All the Right Things in All the Wrong Places</div><div class="issue-card-preview">Which investments belong in taxable, tax-deferred and Roth accounts, and why placement matters.</div><div class="issue-card-footer"><div class="issue-card-read">12 min read</div></div></a><a class="issue-card" href="/concentrated-stock-positions.html"><div class="issue-card-meta"><span class="issue-card-tag">Concentrated Positions</span></div><div class="issue-card-title">What to Do With a Concentrated Stock Position</div><div class="issue-card-preview">The tools for diversifying a large single-stock position over time, each with its own tax cost and risks.</div><div class="issue-card-footer"><div class="issue-card-read">11 min read</div></div></a></div>
+ </div>
+</section>
+
 <section class="filter-bar">
  <div class="container">
  <div class="filter-inner">

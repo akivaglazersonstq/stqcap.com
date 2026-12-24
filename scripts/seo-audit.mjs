@@ -42,7 +42,8 @@ for (const f of pages) {
 // insights listing: JS array and prerendered grid must match
 const ins = readFileSync('insights.html', 'utf8');
 const arr = [...ins.matchAll(/url: "([^"]+)"/g)].map(m => m[1]).sort();
-const grid = [...ins.matchAll(/class="issue-card" href="([^"]+)"/g)].map(m => m[1]).filter(u => !u.startsWith('$')).sort();
+const gridHtml = ins.slice(ins.indexOf('id="issuesGrid"'));
+const grid = [...gridHtml.matchAll(/class="issue-card" href="([^"]+)"/g)].map(m => m[1]).filter(u => !u.startsWith('$')).sort();
 if (JSON.stringify(arr) !== JSON.stringify(grid)) problems.push(`insights.html: array (${arr.length}) and grid (${grid.length}) differ`);
 for (const u of arr) if (!existsSync(u.slice(1))) problems.push(`insights.html lists missing page ${u}`);
 

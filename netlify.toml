@@ -20,3 +20,9 @@
   from = "/insight-401k-blind-spot.html"
   to = "/insights/insight-401k-blind-spot.html"
   status = 301
+
+# Research hub retired; its guides now live on the Insights page
+[[redirects]]
+  from = "/research.html"
+  to = "/insights.html#guides"
+  status = 301

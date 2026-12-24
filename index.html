@@ -370,7 +370,6 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; position: relative;
  <a href="#solutions">Solutions</a>
  <a href="#about">About</a>
  <a href="/insights.html">Insights</a>
- <a href="/research.html" onclick="openResearchGate('/research.html');return false;">Research</a>
  <a href="/direct-indexing.html">Direct Indexing</a>
  <a href="/box-spreads.html">Synthetic Financing</a>
  <a href="/stq-consulting.html">Consulting</a>
@@ -409,7 +408,6 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; position: relative;
  <a href="#solutions" onclick="this.parentElement.classList.remove('active')">Solutions</a>
  <a href="#about" onclick="this.parentElement.classList.remove('active')">About</a>
  <a href="/insights.html" onclick="this.parentElement.classList.remove('active')">Insights</a>
- <a href="/research.html" onclick="openResearchGate('/research.html');return false;">Research</a>
  <a href="/direct-indexing.html" onclick="this.parentElement.classList.remove('active')">Direct Indexing</a>
  <a href="/box-spreads.html" onclick="this.parentElement.classList.remove('active')">Synthetic Financing</a>
  <a href="/stq-consulting.html" onclick="this.parentElement.classList.remove('active')">Consulting</a>
@@ -649,7 +647,7 @@ footer { background: var(--navy-dark); padding: 48px 0 32px; position: relative;
  <div class="section-label">STQ Research</div>
  <h2 style="font-family:var(--font-heading);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;color:var(--navy);letter-spacing:-0.02em;margin-top:12px;max-width:640px;line-height:1.25;">STQ Research goes deeper than the daily newsletter – comprehensive guides on the mechanics, math, and nuance behind the strategies that actually move the needle.</h2>
  </div>
- <a href="/research.html" onclick="openResearchGate('/research.html');return false;" style="font-family:var(--font-heading);font-size:0.8125rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px;white-space:nowrap;">View All Research →</a>
+ <a href="/insights.html#guides" onclick="openResearchGate('/insights.html#guides');return false;" style="font-family:var(--font-heading);font-size:0.8125rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px;white-space:nowrap;">View All Guides →</a>
  </div>
  <div style="display:grid;grid-template-columns:1fr;gap:20px;max-width:680px;">
  <a href="/research-direct-indexing.html" onclick="openResearchGate('/research-direct-indexing.html');return false;" style="background:var(--navy);border-radius:6px;padding:32px 28px;text-decoration:none;display:block;transition:all 0.3s ease;position:relative;overflow:hidden;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(27,46,75,0.15)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
@@ -748,7 +746,7 @@ function handleResearchGate(e) {
  fetch('https://connect.mailerlite.com/api/subscribers', {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiZDU4Y2Y2M2MyZjAxNGJjMWE4YmM2MDgzMGRjMjZjODAyYzdmNDZiNTNhNTY0MGYyNzdhNGNmMTlhZGQ0YjZhOTdlMjNkMGRmZmFiN2JlOTYiLCJpYXQiOjE3NzYyMTI3MzAuODgxMjkxLCJuYmYiOjE3NzYyMTI3MzAuODgxMjkzLCJleHAiOjQ5MzE4ODYzMzAuODc0Nzg3LCJzdWIiOiIyMjY1MzY3Iiwic2NvcGVzIjpbXX0.SoT6uwDSLLRp1bVmMCTm8kNFGg0-Jj7U3MXSmaCPtwbLI_RyA5UoqBdeBIvfZkOMG_rO7lrZQZBeAzK9kkq0o-zYOyOmKuuXv1vpq441LietMpgVWHgAAtL0ExKhvIZM2HnoqUhrcd34oZoYehwVCLjbLXtZ5vQYNnjO2988r7LV5zdmfrusZ7nek3ITcrBCb03r-W6do7hypJSbw_o_7J-RaYyPGOfVYk5ZxdcDe2neZmIvOkBfOd-qyHDFSQvyKaIton3_c7FSkoBXePGR9yt722rv40tO4n1iwiX7bSi6ObNX66S03gKdwIJvxjcaGHMSIOfdKJrCqcCrXUj1OZPd94e_mprtkYFlwla0BAxvMPgf8llzF_qAlovSTwdb8G9y-ORWB1vV5ZF4ZW62ZjRd5JIFckwH2CisIM1TT-b_GU-Hi6-ATvtcqm0HSffbFPEaGFb0slTxHmbx0INSAIW8QNEYVv00DUE-ysF84f4LchSFvdj2LMzSZB9_9YkuPik-AVM32b0RSKP8PVJgYK1B4DH28AUEcNjrksUytGE59NwLr5GctZztoZbDc4AlLd1es5PNFTtdQl2augDGBtnox7rDXb0sWo7BqyttYhQ9D_1RqYltSAHsB9K1qRB9CFF734AOQm8QPshucKos2vx6hGxZKuXlfpvCCVLaSBw'},body:JSON.stringify({email:email,groups:["185200901719328747"]}) }).catch(function(){});
  setTimeout(function() {
  localStorage.setItem('stq_research_access', 'granted');
- var dest = pendingResearchUrl || '/research.html';
+ var dest = pendingResearchUrl || '/insights.html#guides';
  msg.style.display = 'block'; msg.style.color = '#1B2E4B';
  msg.textContent = 'Access granted. Taking you there now...';
  setTimeout(function() { closeResearchGate(); window.location.href = dest; }, 800);
