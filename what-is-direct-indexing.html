@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>What Is Direct Indexing? A Plain-English Guide | STQ Capital</title>
+<meta name="description" content="Own the stocks inside the index instead of the fund, and harvest losses one stock at a time. How direct indexing works, the trade-offs, and who it fits.">
+<meta name="keywords" content="what is direct indexing, direct indexing explained, direct indexing vs ETF, direct indexing tax-loss harvesting, how direct indexing works, direct indexing pros and cons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Direct Indexing? Explained in Plain English">
+<meta name="twitter:description" content="Direct indexing means owning the stocks inside an index directly, so losses can be harvested stock by stock. How it works, the trade-offs, and who it fits.">
+<meta name="author" content="Akiva Glazerson, STQ Capital">
+<link rel="canonical" href="https://stqcap.com/what-is-direct-indexing.html">
+<meta property="og:image" content="https://stqcap.com/og-direct-indexing.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://stqcap.com/og-direct-indexing.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stqcap.com/what-is-direct-indexing.html">
+<meta property="og:title" content="What Is Direct Indexing? Explained in Plain English">
+<meta property="og:description" content="Direct indexing means owning the stocks inside an index directly, so losses can be harvested stock by stock. How it works, the trade-offs, and who it fits.">
+<meta property="og:site_name" content="STQ Capital">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=3" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --navy: #1B2E4B; --navy-light: #2a4570; --navy-dark: #0f1e33; --cream: #F0EFEB; --cream-dark: #E6E4DE; --white: #FFFFFF; --text-primary: #1B2E4B; --text-secondary: #5a6a7e; --text-light: rgba(240,239,235,0.7); --font-heading: 'Chakra Petch', sans-serif; --font-body: 'DM Sans', sans-serif; --ease-out: cubic-bezier(0.16,1,0.3,1); }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); color: var(--text-primary); background: var(--cream); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(27,46,75,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(27,46,75,0.03) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; z-index: 0; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(240,239,235,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(27,46,75,0.08); }
+.nav-inner { max-width: 100%; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--navy); text-decoration: none; letter-spacing: 0.03em; }
+.nav-logo span { font-weight: 400; color: var(--text-secondary); }
+.issue-hero { padding: 140px 0 72px; background: var(--navy); position: relative; overflow: hidden; }
+.issue-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(240,239,235,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+.hero-watermark { position: absolute; right: 20px; bottom: 56px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(5rem,10vw,10rem); color: rgba(240,239,235,0.03); line-height: 1; pointer-events: none; user-select: none; }
+.hero-container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.issue-hero h1 { font-family: var(--font-heading); font-size: clamp(2.2rem,5vw,3.75rem); font-weight: 700; color: var(--cream); line-height: 1.08; letter-spacing: -0.02em; max-width: 820px; margin-bottom: 24px; animation: slideUp 0.7s var(--ease-out) 0.2s both; }
+.issue-subhead { font-size: 1.125rem; color: var(--text-light); max-width: 640px; line-height: 1.75; animation: slideUp 0.7s var(--ease-out) 0.3s both; }
+.issue-meta { display: flex; align-items: center; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+.meta-category { font-family: var(--font-heading); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,239,235,0.6); border: 1px solid rgba(240,239,235,0.2); padding: 4px 12px; border-radius: 3px; }
+.issue-content { max-width: 720px; margin: 0 auto; padding: 72px clamp(24px,5vw,48px) 120px; position: relative; z-index: 1; }
+.issue-body p { font-size: 1.0625rem; line-height: 1.85; color: var(--text-secondary); margin-bottom: 24px; }
+.issue-body p strong { color: var(--text-primary); font-weight: 600; }
+.issue-body h2 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin: 44px 0 16px; letter-spacing: 0.01em; }
+.issue-body a { color: var(--navy); font-weight: 600; }
+.rates-asof { font-family: var(--font-heading); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+.rates-table { width: 100%; border-collapse: collapse; border: 1px solid rgba(27,46,75,0.12); border-radius: 8px; overflow: hidden; margin: 0 0 10px; font-size: 0.95rem; }
+.rates-table th { background: var(--navy); color: var(--cream); font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; text-align: left; padding: 14px 20px; }
+.rates-table td { padding: 13px 20px; border-top: 1px solid rgba(27,46,75,0.08); color: #2a3a4a; }
+.rates-table td:last-child, .rates-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.rates-note { font-size: 0.8125rem; color: rgba(27,46,75,0.45); line-height: 1.6; margin-bottom: 24px; }
+.compare { border: 1px solid rgba(27,46,75,0.12); border-radius: 8px; overflow: hidden; margin: 36px 0; }
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; }
+.compare-head { background: var(--navy); }
+.compare-head div { padding: 16px 22px; font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; color: var(--cream); }
+.compare-head div:first-child { border-right: 1px solid rgba(240,239,235,0.12); }
+.compare-body .compare-row { border-top: 1px solid rgba(27,46,75,0.08); }
+.compare-body .compare-row div { padding: 16px 22px; font-size: 0.9rem; line-height: 1.55; color: #2a3a4a; }
+.compare-body .compare-row div:first-child { border-right: 1px solid rgba(27,46,75,0.08); background: rgba(27,46,75,0.02); }
+.compare-label { font-family: var(--font-heading); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 5px; }
+.faq-item { border-bottom: 1px solid rgba(27,46,75,0.1); padding: 20px 0; }
+.faq-item h3 { font-family: var(--font-heading); font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.faq-item p { font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); margin: 0; }
+.issue-cta { background: var(--cream-dark); border-radius: 6px; padding: 36px 40px; margin: 48px 0 0; text-align: center; }
+.issue-cta p { font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.75; max-width: 480px; margin-left: auto; margin-right: auto; }
+.btn { font-family: var(--font-heading); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 13px 28px; border-radius: 4px; text-decoration: none; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; }
+.btn-primary { background: var(--navy); color: var(--cream); }
+.btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
+footer { background: var(--navy-dark); padding: 48px 0 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); }
+.footer-main { display: flex; align-items: center; justify-content: space-between; padding-bottom: 32px; border-bottom: 1px solid rgba(240,239,235,0.08); flex-wrap: wrap; gap: 24px; }
+.footer-logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--cream); }
+.footer-logo span { font-weight: 400; color: rgba(240,239,235,0.4); }
+.footer-links { display: flex; gap: 32px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.8125rem; color: rgba(240,239,235,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 0.8125rem; color: rgba(240,239,235,0.25); }
+.footer-disclaimer { margin-top: 24px; font-size: 0.6875rem; line-height: 1.7; color: rgba(240,239,235,0.18); max-width: 900px; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) { .nav-inner { padding: 0 24px; } .issue-hero h1 { font-size: 2rem; } .issue-content { padding: 48px 24px 80px; } .compare-row { grid-template-columns: 1fr; } .compare-head div:first-child, .compare-body .compare-row div:first-child { border-right: none; } }
+.nav-links { display: flex; gap: 36px; margin-right: auto; margin-left: 48px; }
+.nav-links a { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color 0.2s ease; }
+.nav-links a:hover, .nav-links a.active { color: var(--navy); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn-white { background: var(--cream); color: var(--navy); }
+.btn-outline-white { background: transparent; color: var(--cream); border: 1px solid rgba(240,239,235,0.3); }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+.nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--navy); }
+.nav-login-dropdown { position: relative; display: inline-flex; }
+.mobile-nav { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; opacity: 0; transition: opacity 0.3s ease; }
+.mobile-nav.active { display: flex; opacity: 1; }
+.mobile-nav a { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+.mobile-nav .btn { font-size: 0.8125rem; }
+.mobile-nav .btn-primary { color: var(--cream); }
+.mobile-nav .btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); font-size: 0.8125rem; }
+.mobile-nav-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 1.5rem; color: var(--navy); cursor: pointer; padding: 8px; }
+.nav-login-btn { font-family: var(--font-heading); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--navy); text-decoration: none; border: 1px solid rgba(27,46,75,0.2); border-radius: 4px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; transition: border-color 0.2s ease, background 0.2s ease; cursor: pointer; background: transparent; }
+.nav-login-btn:hover { border-color: rgba(27,46,75,0.5); background: rgba(27,46,75,0.03); }
+.nav-login-menu { position: absolute; top: calc(100% + 8px); right: 0; background: var(--white); border: 1px solid rgba(27,46,75,0.1); border-radius: 6px; box-shadow: 0 12px 40px rgba(27,46,75,0.12); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 100; overflow: hidden; }
+.nav-login-dropdown:hover .nav-login-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-login-menu a { display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--navy); text-decoration: none; transition: background 0.15s ease; border-bottom: 1px solid rgba(27,46,75,0.06); }
+.nav-login-menu a:last-child { border-bottom: none; }
+.nav-login-menu a:hover { background: var(--cream); }
+.nav-login-menu-label { font-size: 0.6rem; letter-spacing: 0.12em; color: var(--text-secondary); display: block; }
+@media (max-width: 768px) {
+  .nav-links, .nav-client-login, .nav-cta-desktop, .nav-login-dropdown { display: none !important; }
+  .nav-toggle { display: flex !important; }
+}
+
+/* research layout (shared with the pillar guides) */
+body { background: var(--white); }
+body::before { display: none; }
+.pub-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.pub-hero-inner { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; }
+.pub-series { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,239,235,0.5); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.pub-series::before { content: ''; width: 24px; height: 1px; background: rgba(240,239,235,0.3); }
+.pub-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--cream); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
+.pub-hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--text-light); max-width: 640px; margin-bottom: 40px; }
+.pub-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pub-meta-item { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,239,235,0.4); }
+.pub-meta-item span { color: rgba(240,239,235,0.7); margin-left: 6px; }
+.pub-content { max-width: 800px; margin: 0 auto; padding: 0 clamp(24px,5vw,64px); position: relative; z-index: 1; background: var(--white); }
+.pub-toc { background: var(--cream); border-left: 3px solid var(--navy); padding: 32px 36px; margin: 56px 0; border-radius: 0 4px 4px 0; position: relative; z-index: 1; }
+.pub-toc-title { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px; }
+.pub-toc ol { list-style: none; counter-reset: toc; }
+.pub-toc li { counter-increment: toc; padding: 6px 0; border-bottom: 1px solid rgba(27,46,75,0.06); }
+.pub-toc li:last-child { border-bottom: none; }
+.pub-toc a { font-size: 0.9375rem; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 12px; transition: color 0.2s ease; }
+.pub-toc a:hover { color: var(--navy-light); }
+.pub-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 700; color: rgba(27,46,75,0.25); min-width: 24px; }
+.pub-section { padding: 64px 0 0; }
+.pub-section-num { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.pub-section-num::before { content: ''; width: 24px; height: 1px; background: var(--navy); opacity: 0.3; }
+.pub-section h2 { font-family: var(--font-heading); font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 28px; line-height: 1.2; }
+.pub-section h3 { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 700; color: var(--navy); margin-top: 32px; margin-bottom: 16px; }
+.pub-section p { font-size: 1.0625rem; line-height: 1.85; color: #2a3a4a; margin-bottom: 20px; }
+.pub-section p:last-child { margin-bottom: 0; }
+.pub-section strong { color: var(--navy); }
+.pub-section a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+.pub-section a:hover { color: var(--navy-light); }
+.pub-callout { background: var(--navy); color: var(--cream); padding: 40px 44px; margin: 40px 0; border-radius: 6px; position: relative; overflow: hidden; }
+.pub-callout::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,239,235,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,239,235,0.03) 1px,transparent 1px); background-size: 60px 60px; }
+.pub-callout-inner { position: relative; z-index: 1; }
+.pub-callout-number { font-family: var(--font-heading); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--cream); letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; }
+.pub-callout-label { font-size: 1rem; color: var(--text-light); line-height: 1.6; max-width: 480px; }
+.pub-callout-footnote { font-size: 0.75rem; color: rgba(240,239,235,0.3); margin-top: 16px; font-style: italic; }
+.pub-framework { border: 1px solid rgba(27,46,75,0.12); border-radius: 6px; overflow: hidden; margin: 32px 0; }
+.pub-framework-header { background: var(--cream-dark); padding: 16px 24px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.pub-framework-row { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; border-bottom: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-row:last-child { border-bottom: none; }
+.pub-framework-cell { padding: 20px 24px; border-right: 1px solid rgba(27,46,75,0.08); }
+.pub-framework-cell:last-child { border-right: none; }
+.pub-framework-cell-label { font-family: var(--font-heading); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+.pub-framework-cell-content { font-size: 0.875rem; line-height: 1.6; color: #2a3a4a; }
+.pub-framework-cell.goal { background: rgba(27,46,75,0.03); }
+.pub-disclaimer { margin: 64px 0 0; padding: 28px 0; border-top: 1px solid var(--cream-dark); font-size: 0.8125rem; line-height: 1.7; color: var(--text-secondary); }
+.pub-cta { background: var(--cream); padding: 64px clamp(24px,5vw,64px); margin: 64px 0 0; text-align: center; }
+.pub-cta h2 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.01em; }
+.pub-cta p { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+.pub-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); }
+.btn-secondary:hover { border-color: var(--navy); }
+  .pub-framework-row { grid-template-columns: 1fr; }
+  .pub-framework-cell { border-right: none; }
+  .pub-callout { padding: 28px 24px; }
+.mobile-nav .btn-secondary { background: transparent; color: var(--navy); border: 1px solid rgba(27,46,75,0.25); font-size: 0.8125rem; }
+.pub-intro { padding-top: 56px; }
+.pub-intro + .pub-toc { margin-top: 40px; }
+.pub-cta .btn { justify-content: center; }
+</style>
+<!-- SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Is Direct Indexing? Explained in Plain English",
+  "description": "Direct indexing means owning the stocks inside an index directly, so losses can be harvested stock by stock. How it works, the trade-offs, and who it fits.",
+  "datePublished": "2026-12-29T05:00:00-08:00",
+  "dateModified": "2026-12-29T05:00:00-08:00",
+  "author": {
+    "@type": "Person",
+    "name": "Akiva Glazerson",
+    "jobTitle": "Founder",
+    "url": "https://stqcap.com/akiva-glazerson.html",
+    "sameAs": "https://www.linkedin.com/in/akiva-g-5ba463a3",
+    "worksFor": {
+      "@type": "FinancialService",
+      "name": "STQ Capital",
+      "url": "https://stqcap.com",
+      "@id": "https://stqcap.com/#organization"
+    },
+    "@id": "https://stqcap.com/akiva-glazerson.html#person"
+  },
+  "publisher": {
+    "@type": "FinancialService",
+    "name": "STQ Capital",
+    "url": "https://stqcap.com",
+    "@id": "https://stqcap.com/#organization",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://stqcap.com/logo-stq-navy.png",
+      "width": 658,
+      "height": 302
+    }
+  },
+  "mainEntityOfPage": "https://stqcap.com/what-is-direct-indexing.html",
+  "articleSection": "Direct Indexing",
+  "about": {
+    "@type": "DefinedTerm",
+    "name": "Direct indexing",
+    "description": "An investing approach in which an investor owns the individual securities of an index in a separately managed account, rather than a fund, allowing losses to be harvested at the security level and the portfolio to be customized."
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is direct indexing in simple terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of buying an index fund, you own the individual stocks inside the index in your own account. The portfolio is built to track the index, but because each stock is held separately, a stock that falls can be sold to realize a loss even when the index as a whole is up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is direct indexing different from an ETF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ETF is one security: it rises or falls as a single holding, so you can only harvest a loss when the fund itself trades below what you paid for it. Direct indexing holds the stocks themselves, so losses can be harvested from individual names throughout the year, and the portfolio can be customized, for example to exclude a stock you already own too much of."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does direct indexing eliminate taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Harvesting a loss lowers the cost basis of the replacement holding, so the tax is generally deferred rather than eliminated. The value is in using losses to offset gains now, and in what deferral is worth over time. Under current law, gains deferred until death may receive a step-up in basis, but tax outcomes depend on your circumstances and future law."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is direct indexing for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It tends to fit investors with taxable accounts and gains to offset: equity compensation, a business sale, a concentrated stock position or active real estate. It adds little inside an IRA or 401(k), where gains and losses are not taxed year to year, and it may not be worth the complexity for smaller accounts."
+      }
+    }
+  ]
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1HFD429BTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1HFD429BTQ');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (a) gtag('event', 'cta_email_click', { link_url: a.getAttribute('href') });
+    var c = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (c) gtag('event', 'schedule_click', { link_url: c.getAttribute('href') });
+  });
+</script>
+<style>/* nav fit */.nav-links{gap:22px;margin-left:32px}.nav-links a,.nav-login-btn,.nav-actions .btn{white-space:nowrap}.nav-inner{padding-left:32px;padding-right:32px}.nav-links{gap:18px;margin-left:28px}.nav-actions .nav-login-btn,.nav-actions .btn{padding-left:16px;padding-right:16px}@media (max-width:1180px){.nav-links,.nav-login-dropdown,.nav-cta-desktop{display:none!important}.nav-toggle{display:flex!important}}</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="/logo-stq-navy.png" alt="STQ Capital" style="height:22px;display:block;width:auto;"></a>
+    <div class="nav-links">
+      <a href="https://stqcap.com/#solutions">Solutions</a>
+      <a href="https://stqcap.com/#about">About</a>
+      <a href="/insights.html">Insights</a>
+      <a href="/direct-indexing.html" class="active">Direct Indexing</a>
+      <a href="/box-spreads.html">Synthetic Financing</a>
+      <a href="/stq-consulting.html">Consulting</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-login-dropdown nav-cta-desktop">
+        <button class="nav-login-btn">
+          <svg width="12" height="13" viewBox="0 0 12 13" fill="none"><rect x="1" y="6" width="10" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M3.5 6V4a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+          Client Login
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-login-menu">
+          <a href="https://login.orionadvisor.com/login.html?g=20e2ec87-e47b-4ab9-9ea4-a395b4b01ee1&e=4&i=138" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="7" width="12" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+            <div>Investment Portal<span class="nav-login-menu-label">Existing clients</span></div>
+          </a>
+          <a href="https://client.schwab.com" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="7" width="12" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+            <div>Charles Schwab<span class="nav-login-menu-label">Account login</span></div>
+          </a>
+          <a href="/get-started.html">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <div>Get Started<span class="nav-login-menu-label">New clients</span></div>
+          </a>
+        </div>
+      </div>
+      <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-primary nav-cta-desktop">Schedule a Call</a>
+    </div>
+    <button class="nav-toggle" onclick="document.querySelector('.mobile-nav').classList.add('active')" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <button class="mobile-nav-close" onclick="this.parentElement.classList.remove('active')">✕</button>
+  <a href="https://stqcap.com/#solutions" onclick="this.parentElement.classList.remove('active')">Solutions</a>
+  <a href="https://stqcap.com/#about" onclick="this.parentElement.classList.remove('active')">About</a>
+  <a href="/insights.html" onclick="this.parentElement.classList.remove('active')">Insights</a>
+  <a href="/direct-indexing.html" onclick="this.parentElement.classList.remove('active')">Direct Indexing</a>
+  <a href="/box-spreads.html" onclick="this.parentElement.classList.remove('active')">Synthetic Financing</a>
+  <a href="/stq-consulting.html" onclick="this.parentElement.classList.remove('active')">Consulting</a>
+  <a href="/contact.html" onclick="this.parentElement.classList.remove('active')">Contact</a>
+  <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-primary" onclick="this.parentElement.classList.remove('active')">Schedule a Call</a>
+  <a href="https://login.orionadvisor.com/login.html?g=20e2ec87-e47b-4ab9-9ea4-a395b4b01ee1&e=4&i=138" target="_blank" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Investment Portal</a>
+ <a href="https://client.schwab.com" target="_blank" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Charles Schwab</a>
+ <a href="/get-started.html" class="btn btn-secondary" style="margin-top:-16px;" onclick="this.parentElement.classList.remove('active')">Get Started</a>
+</div>
+
+<section class="pub-hero">
+  <div class="hero-watermark">STQ</div>
+  <div class="pub-hero-inner">
+    <div class="pub-series">STQ Research - Direct Indexing Series</div>
+    <h1>What Is Direct Indexing?</h1>
+    <p class="pub-hero-sub">Own the stocks inside the index instead of the fund, and harvest losses one stock at a time. The plain-English explanation, with the trade-offs stated plainly.</p>
+    <div class="pub-meta">
+      <div class="pub-meta-item">Author <span>Akiva Glazerson</span></div>
+      <div class="pub-meta-item">Series <span>Direct Indexing</span></div>
+      <div class="pub-meta-item">Read time <span>6 minutes</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="pub-content">
+
+  <section class="pub-section pub-intro">
+    <p><strong>Direct indexing means owning the individual stocks inside an index, in your own account, instead of buying a fund that holds them for you.</strong> The portfolio is built to track the index you would otherwise buy, such as the S&amp;P 500. The difference is what happens underneath. A fund is one holding. A direct index is hundreds of them, and every one can be managed on its own for tax purposes.</p>
+  </section>
+
+  <nav class="pub-toc">
+    <div class="pub-toc-title">Contents</div>
+    <ol>
+      <li><a href="#how-it-works">How direct indexing works</a></li>
+      <li><a href="#where-the-tax-benefit-comes-from">Where the tax benefit comes from</a></li>
+      <li><a href="#direct-indexing-vs-an-index-fund">Direct indexing vs an index fund</a></li>
+      <li><a href="#the-trade-offs">The trade-offs</a></li>
+      <li><a href="#who-it-fits">Who it fits</a></li>
+      <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+  <section class="pub-section" id="how-it-works">
+    <div class="pub-section-num">Section 01</div>
+    <h2>How direct indexing works</h2>
+    <p>Start with the index. Instead of one fund share, the account buys the underlying companies in roughly the same weights, often a few hundred names chosen to track the index closely without owning every one. From there the portfolio is maintained like any index: rebalanced as weights drift and adjusted when the index changes.</p>
+    <p>Because you own the stocks directly, two things open up. You can sell a single stock without selling the market. And you can shape the portfolio around your situation: leave out a company you already hold too much of through your employer, or apply exclusions that matter to you.</p>
+    <p>For a step-by-step visual, see <a href="/how-direct-indexing-works.html">How Direct Indexing Works</a>.</p>
+  </section>
+
+  <section class="pub-section" id="where-the-tax-benefit-comes-from">
+    <div class="pub-section-num">Section 02</div>
+    <h2>Where the tax benefit comes from</h2>
+    <p>In most years the index finishes up while a meaningful share of the stocks inside it finish down. A fund owner sees one number and has nothing to harvest. A direct indexer can sell the losers, realize the losses, and buy similar stocks so the portfolio stays close to the market.</p>
+    <p>Those realized losses go into a loss bank. They can offset capital gains realized elsewhere in the same year or in later years: an RSU sale, a business sale, a concentrated position you are unwinding. Losses beyond your gains can offset up to $3,000 of ordinary income a year under federal rules ($1,500 if married filing separately), and the rest generally carries forward to future years. State treatment can differ.</p>
+    <p>An illustrative example: a stock bought for $50,000 falls to $40,000 while the index rises. Selling it realizes a $10,000 loss, and the proceeds go into a comparable company. The portfolio stays close to the index, and the $10,000 loss is available to offset a gain elsewhere. This example is hypothetical and illustrative, not a projection; actual losses depend on markets and timing. That is <a href="/tax-loss-harvesting.html">tax-loss harvesting</a>, applied one stock at a time and throughout the year.</p>
+  </section>
+
+  <section class="pub-section" id="direct-indexing-vs-an-index-fund">
+    <div class="pub-section-num">Section 03</div>
+    <h2>Direct indexing vs an index fund</h2>
+    <p>Both aim for the same market exposure. They differ in what you own and what you can do with it.</p>
+<div class="compare">
+<div class="compare-head compare-row"><div>Direct indexing</div><div>Index fund or ETF</div></div>
+<div class="compare-body">
+<div class="compare-row"><div><span class="compare-label">What you own</span>The individual stocks, in your account</div><div><span class="compare-label">What you own</span>Shares of one fund</div></div>
+<div class="compare-row"><div><span class="compare-label">Loss harvesting</span>Stock by stock, even when the index is up</div><div><span class="compare-label">Loss harvesting</span>Only when the fund itself trades below what you paid</div></div>
+<div class="compare-row"><div><span class="compare-label">Customization</span>Exclude or underweight specific stocks</div><div><span class="compare-label">Customization</span>None; you own what the fund owns</div></div>
+<div class="compare-row"><div><span class="compare-label">Cost and effort</span>Higher fees and minimums, more moving parts</div><div><span class="compare-label">Cost and effort</span>Very low fees, nothing to manage</div></div>
+</div>
+</div>
+  </section>
+
+  <section class="pub-section" id="the-trade-offs">
+    <div class="pub-section-num">Section 04</div>
+    <h2>The trade-offs</h2>
+    <p><strong>It defers tax; it does not erase it.</strong> Each harvest lowers the cost basis of what you buy back, so more gain is waiting when you eventually sell. The value is in using losses now against gains you have now, and in what that deferral is worth over time.</p>
+    <p><strong>Harvesting slows down.</strong> In the first years there are plenty of losses. As the market rises, most positions sit on gains and new losses get scarce. Fresh cash, or a <a href="/long-short-tax-loss-harvesting.html">long/short extension</a>, can keep the engine going. A long/short extension adds leverage and short-selling risk, including losses that can exceed the amount invested, and higher costs.</p>
+    <p><strong>The wash-sale rule applies.</strong> Buying back the same or a substantially identical security within 30 days before or after the sale disallows the loss, including purchases in your other accounts. Harvesting has to be coordinated across everything you own.</p>
+    <p><strong>It will not match the index exactly.</strong> Owning a subset of stocks and swapping names creates tracking difference, which can be positive or negative in any year.</p>
+    <p><strong>It costs more than a fund.</strong> Fees are higher than a low-cost ETF, and the benefit depends on your tax situation. For some investors the math does not work.</p>
+  </section>
+
+  <section class="pub-section" id="who-it-fits">
+    <div class="pub-section-num">Section 05</div>
+    <h2>Who it fits</h2>
+    <p>Direct indexing tends to fit investors with a taxable account and real gains to offset: founders and employees with equity compensation, people approaching a business sale or IPO, anyone sitting on a <a href="/concentrated-stock-positions.html">concentrated stock position</a>, and high earners with active gains elsewhere. It adds little inside an IRA or 401(k), where gains and losses are not taxed year to year, and the complexity may not be worth it for smaller accounts.</p>
+    <p>How STQ builds and runs it is on the <a href="/direct-indexing.html">direct indexing</a> page.</p>
+  </section>
+
+  <section class="pub-section" id="frequently-asked-questions">
+    <div class="pub-section-num">Section 06</div>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>What is direct indexing in simple terms?</h3><p>Instead of buying an index fund, you own the individual stocks inside the index in your own account. The portfolio is built to track the index, but because each stock is held separately, a stock that falls can be sold to realize a loss even when the index as a whole is up.</p></div>
+<div class="faq-item"><h3>How is direct indexing different from an ETF?</h3><p>An ETF is one security: it rises or falls as a single holding, so you can only harvest a loss when the fund itself trades below what you paid for it. Direct indexing holds the stocks themselves, so losses can be harvested from individual names throughout the year, and the portfolio can be customized, for example to exclude a stock you already own too much of.</p></div>
+<div class="faq-item"><h3>Does direct indexing eliminate taxes?</h3><p>No. Harvesting a loss lowers the cost basis of the replacement holding, so the tax is generally deferred rather than eliminated. The value is in using losses to offset gains now, and in what deferral is worth over time. Under current law, gains deferred until death may receive a step-up in basis, but tax outcomes depend on your circumstances and future law.</p></div>
+<div class="faq-item"><h3>Who is direct indexing for?</h3><p>It tends to fit investors with taxable accounts and gains to offset: equity compensation, a business sale, a concentrated stock position or active real estate. It adds little inside an IRA or 401(k), where gains and losses are not taxed year to year, and it may not be worth the complexity for smaller accounts.</p></div>
+  </section>
+
+  <div class="pub-disclaimer">
+    For informational and educational purposes only. Examples are hypothetical and illustrative, not a projection of results. Tax-loss harvesting generally defers rather than eliminates tax, is subject to the wash-sale rule and other limits, and its value depends on your individual circumstances and on future tax law. Direct indexing involves investment risk, including loss of principal, and may not track its index. Consult your tax adviser. This is not personalized tax, legal, or investment advice. Advisory services are offered through STQ Capital, an investment adviser registered with the states of California and New York; registration does not imply a certain level of skill or training.
+  </div>
+
+</div>
+
+<section class="pub-cta">
+  <h2>See What It Would Do for Your Taxes</h2>
+  <p>Tell us about your accounts and the gains you expect, and we will walk through, in plain numbers, whether direct indexing makes sense in your situation.</p>
+  <div class="pub-cta-buttons">
+    <a class="btn btn-primary" href="mailto:info@stqcap.com?subject=Direct%20Indexing%20Question">Ask STQ</a>
+    <a href="https://calendly.com/stqcapital/30min" target="_blank" class="btn btn-secondary">Schedule a Call</a>
+  </div>
+</section>
+
+
+<!-- STQ_RELATED_START -->
+<style>.stq-related{background:#F0EFEB;border-top:1px solid #DAD8D1;padding:48px 24px}.stq-related-inner{max-width:880px;margin:0 auto}.stq-related h2{font-family:'Chakra Petch',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#1B2E4B;margin:0 0 20px;font-weight:600}.stq-related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.stq-related li a{display:block;height:100%;padding:18px 20px;background:#fff;border:1px solid #DAD8D1;text-decoration:none;color:#1B2E4B;transition:border-color .2s}.stq-related li a:hover{border-color:#1B2E4B}.stq-related strong{display:block;font-family:'Chakra Petch',sans-serif;font-size:15px;font-weight:600;margin-bottom:6px;line-height:1.3}.stq-related span{font-family:'DM Sans',sans-serif;font-size:13px;color:#5a6a7e;line-height:1.5}</style>
+<section class="stq-related" aria-label="More on direct indexing"><div class="stq-related-inner"><h2>More on direct indexing</h2><ul><li><a href="/how-direct-indexing-works.html"><strong>How Direct Indexing Works</strong><span>The visual walkthrough.</span></a></li><li><a href="/research-direct-indexing.html"><strong>Direct Indexing vs Index Funds</strong><span>The full research guide.</span></a></li><li><a href="/direct-indexing.html"><strong>Direct Indexing With an Advisor</strong><span>Who it fits, what fades, how to exit.</span></a></li><li><a href="/tax-loss-harvesting.html"><strong>Tax-Loss Harvesting</strong><span>Building a loss bank.</span></a></li></ul></div></section>
+<!-- STQ_RELATED_END -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-logo"><img src="/logo-stq-cream.png" alt="STQ Capital" style="height:20px;display:block;width:auto;"></div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/akiva-g-5ba463a3" target="_blank">LinkedIn</a>
+        <a href="/insights.html">Newsletter</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-copy">&#169; 2026 STQ Capital</div>
+    </div>
+    <div class="footer-disclaimer">Advisory services are offered through STQ Capital, an investment adviser registered with the states of California and New York. Advisory services are only offered to clients or prospective clients where STQ and its representatives are properly registered or exempt from registration. The information on this site is not intended as tax, accounting or legal advice, nor is it an offer or solicitation to buy or sell, or as an endorsement of any company, security, fund, or other offering. Information provided should not be solely relied upon for decision making. Please consult your legal, tax, or accounting professional regarding your specific situation. Investments involve risk and have the potential for complete loss. It should not be assumed that any recommendations made will necessarily be profitable.</div>
+  </div>
+</footer>
+</body>
+</html>
